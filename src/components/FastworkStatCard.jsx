@@ -69,7 +69,7 @@ export default function FastworkStatCard() {
             @faizfzn • UI/UX Designer
           </p>
           <p className="text-[10px] text-zinc-400 font-medium">
-            Overall Rating 5.0 (2 Reviews)
+            Overall Rating 5.0 (3 Reviews)
           </p>
         </div>
       </div>
