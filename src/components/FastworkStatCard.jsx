@@ -125,7 +125,7 @@ export default function FastworkStatCard() {
               100%
             </span>
             <span className="text-[10px] text-zinc-500 font-medium">
-              (2 Orders)
+              (3 Orders)
             </span>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function FastworkStatCard() {
             Client Reviews
           </span>
           <span className="font-bold text-zinc-900 text-[11px] tabular-nums">
-            5.0 out of 5 (2 Reviews)
+            5.0 out of 5 (3 Reviews)
           </span>
         </div>
 
