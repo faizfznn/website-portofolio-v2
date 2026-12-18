@@ -8,6 +8,7 @@ import { HiChevronLeft, HiExternalLink } from 'react-icons/hi';
 import portfolioProjects from '../data/portfolioProjects.js';
 import projectDetails from '../data/projectDetails.js';
 import Reveal from '../components/Reveal';
+import { SITE_URL, useSeo } from '../components/Seo.jsx';
 import Sidebar from '../components/Sidebar';
 import NotFoundPage from './NotFoundPage.jsx';
 import { supabase } from '../lib/supabaseClient';
@@ -368,6 +369,49 @@ export default function ProjectDetailPage() {
   const portfolioProject = projectState;
   const detail = detailState;
 
+  const projectSeoTitle = portfolioProject
+    ? `${portfolioProject.appName} Case Study — Muhammad Faiz Fauzan`
+    : 'Project Case Study — Muhammad Faiz Fauzan';
+  const projectSeoDescription =
+    detail?.overview ||
+    portfolioProject?.description ||
+    'UI/UX design and frontend engineering case study by Muhammad Faiz Fauzan.';
+  const projectJsonLd =
+    portfolioProject && detail
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: portfolioProject.title || portfolioProject.appName,
+          headline: portfolioProject.appName,
+          description: projectSeoDescription,
+          url: `${SITE_URL}/portfolio/${portfolioProject.id}`,
+          image: portfolioProject.image,
+          datePublished: portfolioProject.year,
+          keywords: Array.isArray(portfolioProject.tags)
+            ? portfolioProject.tags.join(', ')
+            : undefined,
+          author: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#person`,
+            name: 'Muhammad Faiz Fauzan',
+            url: `${SITE_URL}/`,
+          },
+        }
+      : null;
+
+  useSeo({
+    title: projectSeoTitle,
+    description: projectSeoDescription,
+    path: id ? `/portfolio/${id}` : '/portfolio',
+    image: portfolioProject?.image,
+    type: 'article',
+    robots:
+      !isLoading && (!portfolioProject || !detail)
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large',
+    jsonLd: projectJsonLd,
+  });
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA]">
@@ -433,7 +477,7 @@ export default function ProjectDetailPage() {
         : [];
 
   return (
-    <main
+    <div
       className="w-full max-w-7xl mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-4 gap-12 mt-[92px]"
       style={{ fontFamily: '"Inter", sans-serif' }}
     >
@@ -453,14 +497,27 @@ export default function ProjectDetailPage() {
       <section className="lg:col-span-3 space-y-20">
         {/* --- Hero Image (Original) --- */}
         <Reveal>
-          <div className="w-full h-auto md:h-[500px] overflow-hidden rounded-3xl bg-[#FAFAFA]">
-            <img
-              src={portfolioProject.image}
-              alt={portfolioProject.appName}
-              className="w-full h-full object-cover"
-              decoding="async"
-              loading="eager"
-            />
+          <div className="space-y-6">
+            <header className="space-y-2">
+              <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-950">
+                {portfolioProject.appName}
+              </h1>
+              {portfolioProject.title &&
+                portfolioProject.title !== portfolioProject.appName && (
+                  <p className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                    {portfolioProject.title}
+                  </p>
+                )}
+            </header>
+            <div className="w-full h-auto md:h-[500px] overflow-hidden rounded-3xl bg-[#FAFAFA]">
+              <img
+                src={portfolioProject.image}
+                alt={`${portfolioProject.appName} — case study by Muhammad Faiz Fauzan`}
+                className="w-full h-full object-cover"
+                decoding="async"
+                loading="eager"
+              />
+            </div>
           </div>
         </Reveal>
 
@@ -996,6 +1053,6 @@ export default function ProjectDetailPage() {
 
       {/* 1. Progressive Scroll to Top (Kept) */}
       <ScrollToTopProgress />
-    </main>
+    </div>
   );
 }

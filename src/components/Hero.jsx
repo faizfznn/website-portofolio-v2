@@ -44,7 +44,6 @@ const Hero = ({ onGetInTouchClick }) => {
       {/* Left Content */}
       <div className="flex flex-col items-start gap-8 lg:gap-12 text-left w-full lg:max-w-[620px]">
         <div className="w-full">
-          {/* Char-by-char Text Reveal */}
           <h1
             className="text-[clamp(2.2rem,5.4vw,4rem)] font-medium text-black leading-[1.2] md:leading-tight"
             style={{
@@ -52,25 +51,30 @@ const Hero = ({ onGetInTouchClick }) => {
               letterSpacing: '-0.02em',
             }}
           >
-            {HEADLINE_WORDS.map((word, wordIndex) => (
-              <span key={wordIndex} className="inline-block mr-[0.3em]">
-                {word.split('').map((char, charIndex) => (
-                  <motion.span
-                    key={charIndex}
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.5,
-                      delay: wordIndex * 0.1 + charIndex * 0.03,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="inline-block"
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </span>
-            ))}
+            <span className="sr-only">
+              Selected Work digital experiences, from pixel to code.
+            </span>
+            <span aria-hidden="true">
+              {HEADLINE_WORDS.map((word, wordIndex) => (
+                <span key={wordIndex} className="inline-block mr-[0.3em]">
+                  {word.split('').map((char, charIndex) => (
+                    <motion.span
+                      key={charIndex}
+                      initial={{ opacity: 0, y: 50 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.5,
+                        delay: wordIndex * 0.1 + charIndex * 0.03,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                </span>
+              ))}
+            </span>
           </h1>
         </div>
 
@@ -166,7 +170,7 @@ const Hero = ({ onGetInTouchClick }) => {
           >
             <img
               src={fotoFaiz}
-              alt="Faiz Fauzan formal photo"
+              alt="Muhammad Faiz Fauzan — UI/UX Designer & Frontend Developer"
               width="200"
               height="200"
               loading="eager"

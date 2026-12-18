@@ -6,6 +6,7 @@ import { goeyToast, GoeyToaster } from '@/components/ui/goey-toaster';
 
 import Hero from '../components/Hero';
 import ProjectCard from '../components/ProjectCard.jsx';
+import Seo from '../components/Seo.jsx';
 import works from '../data/workProjects.js';
 import { supabase } from '../lib/supabaseClient';
 import pinImg from '../assets/pin.webp';
@@ -124,6 +125,11 @@ function HomePage() {
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 mt-[92px]">
+      <Seo
+        title="Muhammad Faiz Fauzan — Frontend Developer & UI/UX Designer"
+        description="Official portfolio of Muhammad Faiz Fauzan (Faiz Fauzan), Computer Science student at Universitas Brawijaya specializing in Frontend Development (React, Next.js, TypeScript) and UI/UX Design."
+        path="/"
+      />
       <GoeyToaster position="bottom-center" />
 
       <Reveal>
@@ -266,7 +272,8 @@ function HomePage() {
                 />
                 <p className="text-black text-base md:text-lg leading-relaxed">
                   <span className="font-bold text-lg md:text-xl">
-                    I am a Product Designer based in Indonesia.
+                    I am Muhammad Faiz Fauzan, a UI/UX Designer &amp; Frontend
+                    Developer based in Indonesia.
                   </span>{' '}
                   I design to uncomplicate things and create joy in experiences
                   that etch in one&apos;s memory. Most importantly, I design to

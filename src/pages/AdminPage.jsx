@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { supabase } from '../lib/supabaseClient';
+import { useSeo } from '../components/Seo.jsx';
 import { sortTimelineItems } from '../lib/dateUtils';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -9,6 +10,13 @@ import {
 } from 'lucide-react';
 
 export default function AdminPage() {
+  useSeo({
+    title: 'Admin — Muhammad Faiz Fauzan',
+    description: 'Admin dashboard.',
+    path: '/admin',
+    robots: 'noindex, nofollow',
+  });
+
   const [session, setSession] = useState(null);
   const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);

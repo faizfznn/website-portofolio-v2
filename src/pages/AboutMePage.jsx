@@ -11,6 +11,7 @@ import EducationSection from '../components/EducationSection';
 import { useAlbumContext } from '../components/AlbumContext';
 import Album from '../components/Album';
 import Reveal from '../components/Reveal';
+import Seo from '../components/Seo.jsx';
 import '../index.css';
 import WorkSection from '../components/WorkSection';
 import TechStack from '../components/TechStack';
@@ -67,16 +68,21 @@ function AboutMePage() {
   ];
 
   return (
-    <main className="w-full max-w-6xl mx-auto px-4 mt-[92px]">
+    <div className="w-full max-w-6xl mx-auto px-4 mt-[92px]">
+      <Seo
+        title="About Muhammad Faiz Fauzan — UI/UX Designer & Frontend Developer"
+        description="Learn more about Muhammad Faiz Fauzan (Faiz Fauzan): education at Universitas Brawijaya, UI/UX competition awards, work experience, and frontend engineering tech stack."
+        path="/about"
+      />
       <Reveal>
         <div className="flex flex-col xl:flex-row w-full justify-between items-start gap-8 xl:gap-10 py-10">
           {/* Image */}
           <div className="w-full xl:w-[485px] h-[360px] md:h-[520px] xl:h-[559px] rounded-3xl overflow-hidden shadow-lg shrink-0">
             <img
               src={aboutImage}
-              alt="Faiz"
+              alt="Portrait of Muhammad Faiz Fauzan"
               className="w-full h-full object-cover"
-              fetchpriority="high"
+              fetchPriority="high"
             />
           </div>
 
@@ -96,7 +102,7 @@ function AboutMePage() {
               </div>
               <div className="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed">
                 <p className="font-semibold text-black">
-                  I am a UI/UX Designer & Frontend Developer based in Indonesia.
+                  I am Muhammad Faiz Fauzan, a UI/UX Designer &amp; Frontend Developer based in Indonesia.
                 </p>
                 <p>
                   I design to uncomplicate things and create joy in experiences
@@ -316,7 +322,7 @@ function AboutMePage() {
           </div>
         </section>
       </Reveal>
-    </main>
+    </div>
   );
 }
 

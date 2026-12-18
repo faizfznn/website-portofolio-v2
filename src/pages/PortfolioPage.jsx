@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { FiArrowUpRight, FiFilter, FiLock } from 'react-icons/fi';
 import projects from '../data/portfolioProjects.js';
 import projectDetails from '../data/projectDetails.js';
+import Seo from '../components/Seo.jsx';
 import { supabase } from '../lib/supabaseClient';
 
 // --- Animations ---
@@ -231,6 +232,11 @@ export default function PortfolioPage() {
 
   return (
     <div className="min-h-screen w-full selection:bg-black selection:text-white pt-32 pb-24 px-4 md:px-12">
+      <Seo
+        title="Portfolio & Case Studies — Muhammad Faiz Fauzan"
+        description="Explore UI/UX design case studies and frontend web development projects crafted by Muhammad Faiz Fauzan (Faiz Fauzan)."
+        path="/portfolio"
+      />
       <div className="max-w-screen-2xl mx-auto mb-16 md:mb-20">
         {/* Title Section */}
         <div className="mb-8">

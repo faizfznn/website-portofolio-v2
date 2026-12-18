@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /admin
 
-Sitemap: https://faizfauzanspace.vercel.app/sitemap.xml
+Sitemap: https://faizfauzan.space/sitemap.xml

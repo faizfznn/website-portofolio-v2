@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { HiArrowRight } from 'react-icons/hi';
+import Seo from '../components/Seo.jsx';
 import pinImg from '../assets/pin.webp';
 import stars from '../assets/stars.png';
 import bintang from '../assets/bintang.png';
@@ -10,6 +11,12 @@ import clipImg from '../assets/clip.webp';
 export default function NotFoundPage() {
   return (
     <div className="relative min-h-[75vh] w-full flex flex-col items-center justify-center py-20 px-4 select-none">
+      <Seo
+        title="Page Not Found (404) — Muhammad Faiz Fauzan"
+        description="The page you are looking for could not be found on faizfauzan.space."
+        path="/404"
+        robots="noindex, nofollow"
+      />
       {/* Glow background element */}
 
 

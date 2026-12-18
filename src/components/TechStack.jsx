@@ -58,11 +58,10 @@ function TechStack({ items = [], title = 'Tech Stack', variant = 'strip' }) {
           <div className="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
         </div>
 
-        {/* Heading row – left-aligned label + right description */}
         <div className="max-w-6xl mx-auto px-4 mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
-          <h3 className="text-sm font-semibold text-gray-600 tracking-[0.15em]">
+          <h2 className="text-sm font-semibold text-gray-600 tracking-[0.15em]">
             {title}
-          </h3>
+          </h2>
           <p className="text-sm text-gray-500">
             Tools I use day-to-day
           </p>
@@ -94,9 +93,9 @@ function TechStack({ items = [], title = 'Tech Stack', variant = 'strip' }) {
       <Reveal>
         <div className={`${containerBase} p-4`}>
           <div className="flex items-center justify-between mb-8">
-            <h3 className="text-2xl md:text-xl font-bold text-black">
+            <h2 className="text-2xl md:text-xl font-bold text-black">
               {title}
-            </h3>
+            </h2>
           </div>
 
           {variant === 'strip' ? (
@@ -127,8 +126,8 @@ function TechStack({ items = [], title = 'Tech Stack', variant = 'strip' }) {
               <p className="relative text-sm md:text-base text-gray-300 mb-6 z-10">Tools I use day-to-day</p>
               <div className="relative z-10 grid grid-cols-7 sm:grid-cols-8 md:grid-cols-9 gap-3">
                 {items.map(({ name, Icon }) => (
-                  <span className="flex items-center justify-center">
-                    <TechIcon key={name} name={name} Icon={Icon} size="md" theme="dark" />
+                  <span key={name} className="flex items-center justify-center">
+                    <TechIcon name={name} Icon={Icon} size="md" theme="dark" />
                   </span>
                 ))}
               </div>

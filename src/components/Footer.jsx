@@ -25,6 +25,7 @@ function Footer() {
           href="https://www.behance.net/gallery/248675319/Creative-Portfolio-UIUX-Design-Frontend-Development"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Behance — Muhammad Faiz Fauzan"
           className="
             relative group w-14 h-16 md:w-16 md:h-16 
             flex justify-center items-center
@@ -93,6 +94,7 @@ function Footer() {
           href="https://github.com/faizfznn"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="GitHub — Muhammad Faiz Fauzan"
           className="
             relative group w-14 h-16 md:w-16 md:h-16 
             flex justify-center items-center
@@ -128,6 +130,7 @@ function Footer() {
           href="https://www.instagram.com/faizfznn"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Instagram — Muhammad Faiz Fauzan"
           className="relative group w-14 h-16 md:w-16 md:h-16 flex justify-center items-center"
         >
           <img
@@ -160,6 +163,7 @@ function Footer() {
           href="https://www.linkedin.com/in/mfaizfauzan/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn — Muhammad Faiz Fauzan"
           className="relative group w-14 h-16 md:w-16 md:h-16 flex justify-center items-center"
         >
           <img
@@ -191,6 +195,7 @@ function Footer() {
           href="https://x.com/itsfaizf"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="X (Twitter) — Muhammad Faiz Fauzan"
           className="
             relative group w-14 h-16 md:w-16 md:h-16 
             flex justify-center items-center

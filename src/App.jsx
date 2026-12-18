@@ -45,11 +45,9 @@ function App() {
             <Analytics />
           </header>
           <Outlet />
-          <footer>
-            <Reveal>
-              <Footer />
-            </Reveal>
-          </footer>
+          <Reveal>
+            <Footer />
+          </Reveal>
           <ScrollToTop />
         </div>
         {/* <Celebrations />  */}
