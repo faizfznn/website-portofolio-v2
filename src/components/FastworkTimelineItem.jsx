@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink } from 'lucide-react';
 import FastworkStatCard from './FastworkStatCard';
 
-const FASTWORK_GIG_URL = 'https://fastwork.id/user/faizfzn/ui-ux-30359744';
+const FASTWORK_PROFILE_URL = 'https://fastwork.id/user/faizfzn';
 
 export default function FastworkTimelineItem({
   date = 'Oct 2026 - Present',
@@ -23,7 +23,7 @@ export default function FastworkTimelineItem({
   };
 
   const handleClick = () => {
-    window.open(FASTWORK_GIG_URL, '_blank', 'noopener,noreferrer');
+    window.open(FASTWORK_PROFILE_URL, '_blank', 'noopener,noreferrer');
   };
 
   const handleTriggerMouseEnter = () => {
