@@ -7,7 +7,18 @@ export default function CustomCursor() {
   const cursorRef = useRef(null);
   const posRef = useRef({ x: -100, y: -100 });
 
+  const [isPointerFine, setIsPointerFine] = useState(false);
+
   useEffect(() => {
+    const mediaQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const updatePointerType = () => setIsPointerFine(mediaQuery.matches);
+    updatePointerType();
+    mediaQuery.addEventListener('change', updatePointerType);
+    return () => mediaQuery.removeEventListener('change', updatePointerType);
+  }, []);
+
+  useEffect(() => {
+    if (!isPointerFine) return undefined;
     const moveCursor = (e) => {
       posRef.current = { x: e.clientX, y: e.clientY };
       if (cursorRef.current) {
@@ -58,7 +69,9 @@ export default function CustomCursor() {
       window.removeEventListener('mouseover', handleHover);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [isPointerFine]);
+
+  if (!isPointerFine) return null;
 
   return (
     <div
@@ -81,7 +94,7 @@ export default function CustomCursor() {
           className="w-4 h-4 md:w-5 md:h-5 object-contain"
         />
         {/* Teks Label */}
-        <span className="text-[10px] md:text-xs font-bold tracking-widest select-none">
+        <span className="text-xs font-medium select-none">
           {cursorLabel}
         </span>
       </div>

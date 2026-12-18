@@ -16,20 +16,16 @@ export default function ProjectCard({ project, isFullWidth }) {
         <div
           className={`overflow-hidden flex items-center justify-center ${
             isFullWidth
-              ? 'aspect-[16/9] md:aspect-[21/10]'
+              ? 'aspect-[16/10] md:aspect-[16/9]'
               : 'aspect-[16/10]'
           }`}
         >
           <img
             src={project.image}
             alt={project.appName}
-            className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] ${
-              isFullWidth
-                ? 'object-contain object-center p-4 sm:p-6'
-                : 'object-cover object-center'
-            }`}
+            className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
             loading="lazy"
-            height="384"
+            height="480"
             width="840"
             decoding="async"
           />

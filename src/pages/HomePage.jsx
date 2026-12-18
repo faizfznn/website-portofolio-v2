@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+// eslint-disable-next-line no-unused-vars
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { LuArrowRight } from 'react-icons/lu';
 import { goeyToast, GoeyToaster } from '@/components/ui/goey-toaster';
@@ -9,15 +10,11 @@ import ProjectCard from '../components/ProjectCard.jsx';
 import Seo from '../components/Seo.jsx';
 import works from '../data/workProjects.js';
 import { supabase } from '../lib/supabaseClient';
-import pinImg from '../assets/pin.webp';
-import clipImg from '../assets/clip.webp';
-import powerImg from '../assets/power.webp';
 import signImg from '../assets/sign.webp';
 import fotoFaiz from '../assets/formal.webp';
 import foto1 from '../assets/foto1.webp';
 import foto2 from '../assets/foto2.webp';
 import foto4 from '../assets/fotoDengod.webp';
-import { Skiper40 } from '@/components/skiper40';
 
 import '../index.css';
 
@@ -26,6 +23,7 @@ import { FiCopy, FiCheck, FiMapPin } from 'react-icons/fi';
 import Reveal from '../components/Reveal';
 import TechStack from '../components/TechStack';
 import techStack from '../data/techStack';
+
 const timeOptions = {
   timeZone: 'Asia/Jakarta',
   hour: 'numeric',
@@ -33,7 +31,6 @@ const timeOptions = {
   second: '2-digit',
 };
 
-// Isolated clock component so only the text updates every second instead of re-rendering the whole HomePage
 function LocalClock() {
   const [time, setTime] = useState(() =>
     new Date().toLocaleTimeString('en-GB', timeOptions)
@@ -47,26 +44,48 @@ function LocalClock() {
     return () => clearInterval(timer);
   }, []);
 
-  return <span className="text-sm ml-9 tabular-nums">{time}</span>;
+  return (
+    <span className="font-mono text-xs text-zinc-500 tabular-nums pl-6">
+      {time} WIB
+    </span>
+  );
 }
 
-// Scattered Polaroid Photos Animation
 const photoVariants = [
   {
-    initial: { x: -200, y: -100, rotate: -45, opacity: 0 },
+    initial: { x: -120, y: -40, rotate: -18, opacity: 0 },
     animate: { x: 0, y: 0, rotate: 4, opacity: 1 },
   },
   {
-    initial: { x: 200, y: -150, rotate: 45, opacity: 0 },
+    initial: { x: 120, y: -60, rotate: 18, opacity: 0 },
     animate: { x: 0, y: 0, rotate: -4, opacity: 1 },
   },
   {
-    initial: { x: -150, y: 100, rotate: -30, opacity: 0 },
+    initial: { x: -90, y: 50, rotate: -14, opacity: 0 },
     animate: { x: 0, y: 0, rotate: 3, opacity: 1 },
   },
   {
-    initial: { x: 150, y: 150, rotate: 30, opacity: 0 },
+    initial: { x: 90, y: 60, rotate: 14, opacity: 0 },
     animate: { x: 0, y: 0, rotate: 0, opacity: 1 },
+  },
+];
+
+const CORE_SKILLS = [
+  {
+    name: 'JavaScript',
+    icon: <SiJavascript className="text-yellow-500" aria-hidden="true" />,
+  },
+  {
+    name: 'Figma',
+    icon: <SiFigma className="text-pink-500" aria-hidden="true" />,
+  },
+  {
+    name: 'Kotlin',
+    icon: <SiKotlin className="text-blue-500" aria-hidden="true" />,
+  },
+  {
+    name: 'React',
+    icon: <SiReact className="text-cyan-500" aria-hidden="true" />,
   },
 ];
 
@@ -84,7 +103,7 @@ function HomePage() {
 
         if (error) throw error;
         if (data && data.length > 0) {
-          const mapped = data.map(item => ({
+          const mapped = data.map((item) => ({
             id: item.id,
             appName: item.app_name,
             year: item.year,
@@ -94,12 +113,15 @@ function HomePage() {
             description: item.description,
             image: item.image_url,
             logo: item.logo_url,
-            section: item.section
+            section: item.section,
           }));
           setDisplayedProjects(mapped);
         }
       } catch (err) {
-        console.warn('Could not load dynamic works from Supabase, using local works static array.', err);
+        console.warn(
+          'Could not load dynamic works from Supabase, using local works static array.',
+          err
+        );
       }
     }
     loadDynamicWorks();
@@ -130,42 +152,43 @@ function HomePage() {
       />
       <GoeyToaster position="bottom-center" />
 
-      <Reveal>
-        <Hero onGetInTouchClick={handleScrollToContact} />
-      </Reveal>
+      <Hero onGetInTouchClick={handleScrollToContact} />
 
-      {/* Tech Stack Carousel */}
-      <div className="mt-20 md:mt-20 mb-24">
+      {/* Tech Stack Strip */}
+      <div className="mt-16 md:mt-20 mb-20 md:mb-24">
         <TechStack items={techStack} variant="carousel" title="Tech Stack" />
       </div>
 
       {/* Selected Work Section */}
       <Reveal>
-        <section className="mt-24 md:mt-40 mb-40">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-4">
-            <div>
+        <section className="mb-28 md:mb-36">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-5 mb-8 border-b border-zinc-200/80 gap-4">
+            <div className="flex items-baseline gap-3">
               <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950">
                 Selected Work
               </h2>
+              <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                {String(displayedProjects.length).padStart(2, '0')} Projects
+              </span>
             </div>
 
             <Link
               to="/portfolio"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 rounded-md"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-[#0066FF] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] rounded-md"
             >
-              <span>View all portfolio</span>
+              <span>View All Portfolio</span>
               <LuArrowRight
                 className="w-4 h-4 transition-transform group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </Link>
           </div>
-          <div className="grid gap-6 md:gap-8 grid-cols-1 md:grid-cols-2">
+
+          <div className="grid gap-8 md:gap-10 grid-cols-1 md:grid-cols-2">
             {displayedProjects.map((project, index) => {
               const isFirst = index === 0;
               const isLast = index === displayedProjects.length - 1;
               const isFullWidth = isFirst || isLast;
-
               const colSpanClass = isFullWidth ? 'md:col-span-2' : '';
 
               return (
@@ -178,98 +201,64 @@ function HomePage() {
         </section>
       </Reveal>
 
-      {/* Bottom Tech Stack Section */}
-      {/* 
-      <div className="mb-24 md:mb-32">
-        <TechStack items={techStack} variant="panel" title="Tech Stack" />
-      </div> 
-      */}
+      {/* About & Collaboration Section */}
+      <Reveal delay={0.1}>
+        <section className="mb-16 pt-12 border-t border-zinc-200/80">
+          <div className="mb-8">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950">
+              Hello, I&apos;m Faiz
+            </h2>
+          </div>
 
-      {/* Hello, I'm Faiz */}
-      <div>
-        <Reveal delay={0.15}>
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-black">
-            Hello, I&apos;m Faiz
-          </h2>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <section className="mb-12 flex flex-col xl:flex-row items-start gap-8 xl:gap-12">
-            {/* === Left Side === */}
-            <div className="w-full xl:w-1/2 flex flex-col">
-              {/* Kolase Gambar dengan Animasi & Drag */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-stretch">
+            {/* Left Side: Draggable Polaroid Collage + Bio + Meta */}
+            <div className="xl:col-span-6 flex flex-col justify-between gap-6">
               <motion.div
-                className="relative flex mb-8 w-full justify-center md:justify-start pt-6"
-                initial={{ opacity: 0, scale: 0.95 }}
+                className="relative flex flex-col items-center sm:items-start gap-2.5 w-full pt-2 pb-1"
+                initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex w-fit items-center -space-x-8 sm:-space-x-10">
+                <div className="flex w-fit items-center -space-x-7 sm:-space-x-9">
                   {[foto1, foto4, foto2, fotoFaiz].map((foto, index) => (
                     <motion.div
                       key={index}
                       drag
                       dragConstraints={{
-                        left: -50,
-                        right: 50,
-                        top: -50,
-                        bottom: 50,
+                        left: -48,
+                        right: 48,
+                        top: -48,
+                        bottom: 48,
                       }}
                       dragElastic={0.1}
                       initial={photoVariants[index].initial}
                       whileInView={photoVariants[index].animate}
                       viewport={{ once: true }}
                       transition={{
-                        duration: 0.8,
-                        delay: index * 0.15,
+                        duration: 0.65,
+                        delay: index * 0.1,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       whileHover={{
-                        scale: 1.1,
+                        scale: 1.08,
                         rotate: 0,
                         zIndex: 50,
-                        transition: { duration: 0.3 },
+                        transition: { duration: 0.25 },
                       }}
-                      className="
-            w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40
-            bg-cover bg-center rounded-3xl 
-            border-4 border-white 
-            shadow-xl cursor-grab active:cursor-grabbing
-            shrink-0 transform-gpu will-change-transform
-          "
-                      style={{
-                        backgroundImage: `url(${foto})`,
-                      }}
+                      className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 bg-cover bg-center rounded-2xl border-[3px] border-white shadow-md cursor-grab active:cursor-grabbing shrink-0 transform-gpu will-change-transform"
+                      style={{ backgroundImage: `url(${foto})` }}
                     />
                   ))}
                 </div>
-                <img
-                  src={powerImg}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute -top-6 right-1 w-10 h-10 sm:w-12 sm:h-12 md:-top-8 md:right-40 md:w-14 md:h-14 xl:-top-17 xl:-right-15 xl:w-[99px] xl:h-[95px] rotate-10 animate-slide-slow transform-gpu pointer-events-none"
-                  width="99"
-                  height="95"
-                />
+                <span className="font3 text-xs text-zinc-400 select-none">
+                  drag the photos around
+                </span>
               </motion.div>
 
-              {/* Deskripsi */}
-              <div className="relative inline-flex justify-center p-6 items-center gap-6 rounded-2xl bg-white border border-zinc-200/80 mb-6">
-                <img
-                  src={pinImg}
-                  alt=""
-                  className="object-contain
-            absolute w-10 h-10 md:w-20 md:h-20 
-            -top-32 left-2 
-            md:-top-52 md:-left-7
-          "
-                  width="80"
-                  height="80"
-                />
-                <p className="text-black text-base md:text-lg leading-relaxed">
-                  <span className="font-bold text-lg md:text-xl">
+              <div className="p-6 rounded-2xl bg-white border border-zinc-200/80">
+                <p className="text-zinc-800 text-base leading-relaxed">
+                  <span className="font-semibold text-zinc-950">
                     I am Muhammad Faiz Fauzan, a UI/UX Designer &amp; Frontend
                     Developer based in Indonesia.
                   </span>{' '}
@@ -277,69 +266,27 @@ function HomePage() {
                   that etch in one&apos;s memory. Most importantly, I design to
                   make things more human, in a way that empowers.
                 </p>
-                <img
-                  src={clipImg}
-                  alt=""
-                  aria-hidden="true"
-                  loading="lazy"
-                  decoding="async"
-                  className="object-contain
-    absolute w-8 h-8 md:w-25 md:h-25
-    -bottom-2 -right-1
-    md:-bottom-9 md:-right-8
-  "
-                  width="100"
-                  height="100"
-                />
               </div>
 
-              <div
-                className="
-          flex w-full md:w-[528px] items-stretch md:items-start gap-4 justify-start 
-          flex-col sm:flex-row
-        "
-              >
-                {/* Lokasi & Waktu */}
-                <div className="flex flex-col justify-center p-4 rounded-2xl bg-white border border-zinc-200/80 w-full sm:w-auto">
-                  <div className="flex flex-col items-start space-y-1">
-                    <div className="flex items-center gap-2">
-                      <FiMapPin className="w-4 h-4 text-zinc-600 shrink-0" aria-hidden="true" />
-                      <span className="text-zinc-950 font-medium text-sm">
-                        Malang, Indonesia
-                      </span>
-                    </div>
-                    <LocalClock />
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="flex flex-col justify-center px-4 py-3 rounded-2xl bg-white border border-zinc-200/80 shrink-0">
+                  <div className="flex items-center gap-2">
+                    <FiMapPin
+                      className="w-4 h-4 text-zinc-600 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="text-zinc-950 font-medium text-sm">
+                      Malang, Indonesia
+                    </span>
                   </div>
+                  <LocalClock />
                 </div>
 
-                {/* Skill Tags */}
-                <div
-                  className="
-            flex flex-wrap gap-2 w-full 
-            sm:max-w-[300px]
-          "
-                >
-                  {[
-                    {
-                      name: 'JavaScript',
-                      icon: <SiJavascript className="text-yellow-500" />,
-                    },
-                    {
-                      name: 'Figma',
-                      icon: <SiFigma className="text-pink-500" />,
-                    },
-                    {
-                      name: 'Kotlin',
-                      icon: <SiKotlin className="text-blue-500" />,
-                    },
-                    {
-                      name: 'React',
-                      icon: <SiReact className="text-cyan-500" />,
-                    },
-                  ].map((skill) => (
+                <div className="flex flex-wrap gap-2">
+                  {CORE_SKILLS.map((skill) => (
                     <span
                       key={skill.name}
-                      className="flex items-center gap-2 px-3 py-2 text-sm rounded-xl border border-zinc-200/80 bg-white text-zinc-900"
+                      className="inline-flex items-center gap-2 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-zinc-200/80 bg-white text-zinc-800"
                     >
                       {skill.icon}
                       {skill.name}
@@ -349,21 +296,22 @@ function HomePage() {
               </div>
             </div>
 
-            {/* === Right Side: Collaboration Card === */}
-            <div className="w-full xl:w-1/2 mt-8 xl:mt-0" ref={contactRef}>
-              <div className="relative w-full max-w-[760px] xl:max-w-none mx-auto rounded-3xl p-7 sm:p-10 bg-[#0A0A0B] text-white flex flex-col justify-between min-h-[360px] md:min-h-[400px] border border-zinc-800">
+            {/* Right Side: Matte Collaboration Card */}
+            <div className="xl:col-span-6 flex" ref={contactRef}>
+              <div className="relative w-full rounded-3xl p-7 sm:p-9 bg-[#0A0A0B] text-white flex flex-col justify-between min-h-[340px] border border-zinc-800">
                 <div className="space-y-3 text-left">
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white">
+                  <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
                     Let&apos;s Collaborate
                   </h3>
-                  <p className="text-sm md:text-base text-zinc-400 max-w-md leading-relaxed">
-                    Have a product, interface, or frontend build in mind? Send an email and I will respond within 1 business day.
+                  <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
+                    Have a product, interface, or frontend build in mind? Send an
+                    email and I will respond within 1 business day.
                   </p>
                 </div>
 
                 <div className="w-full my-8">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 rounded-2xl p-2 border border-zinc-800 bg-zinc-900/70">
-                    <span className="px-3.5 py-2.5 text-zinc-100 text-sm md:text-base font-mono truncate text-center sm:text-left">
+                    <span className="px-3.5 py-2.5 text-zinc-100 text-sm sm:text-base font-mono truncate text-center sm:text-left">
                       faiz150605@gmail.com
                     </span>
                     <button
@@ -373,7 +321,10 @@ function HomePage() {
                     >
                       {copiedEmail ? (
                         <>
-                          <FiCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+                          <FiCheck
+                            className="w-4 h-4 text-emerald-600"
+                            aria-hidden="true"
+                          />
                           <span>Copied</span>
                         </>
                       ) : (
@@ -387,7 +338,7 @@ function HomePage() {
                 </div>
 
                 <div className="relative flex items-center justify-between pt-4 border-t border-zinc-800/80">
-                  <p className="font3 text-xs md:text-sm text-zinc-400">
+                  <p className="font3 text-xs sm:text-sm text-zinc-400">
                     or reach out on social media
                   </p>
                   <img
@@ -403,9 +354,9 @@ function HomePage() {
                 </div>
               </div>
             </div>
-          </section>
-        </Reveal>
-      </div>
+          </div>
+        </section>
+      </Reveal>
     </div>
   );
 }
