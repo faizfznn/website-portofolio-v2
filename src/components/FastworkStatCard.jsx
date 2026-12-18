@@ -5,25 +5,14 @@ import fastworkGig from '../assets/fastwork-gig.jpg';
 import fastworkLogo from '../assets/fastwork-logo.svg';
 
 const FASTWORK_PROFILE_URL = 'https://fastwork.id/user/faizfzn';
-
-const FEATURED_GIGS = [
-  {
-    title: 'Jasa Desain UI/UX Mobile App & Website Modern, Interaktif (Figma)',
-    category: 'UI & UX Design',
-    price: 'Starts at IDR 100k',
-    rating: '5.0',
-    sold: 3,
-    url: 'https://fastwork.id/user/faizfzn/ui-ux-30359744',
-  },
-  {
-    title: 'Jasa Desain UI/UX Mobile App & Website Modern, Interaktif (Figma, UIUX)',
-    category: 'UI & UX Design',
-    price: 'Starts at IDR 100k',
-    rating: '4.8',
-    sold: 2,
-    url: 'https://fastwork.id/user/faizfzn/ui-ux-17292043',
-  },
-];
+const FEATURED_GIG = {
+  title: 'Jasa Desain UI/UX Mobile App & Website Modern, Interaktif (Figma)',
+  category: 'UI & UX Design',
+  price: 'Starts at IDR 100k',
+  rating: '4.9',
+  sold: 5,
+  url: 'https://fastwork.id/user/faizfzn/ui-ux-30359744',
+};
 
 export default function FastworkStatCard() {
   const ratings = [
@@ -93,41 +82,33 @@ export default function FastworkStatCard() {
         </div>
       </div>
 
-      {/* Active Gigs Highlight */}
-      <div className="space-y-2 mb-3">
-        {FEATURED_GIGS.map((gig) => (
-          <a
-            key={gig.url}
-            href={gig.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="flex items-center gap-3 p-2.5 rounded-xl bg-zinc-50/80 border border-zinc-200/60 hover:bg-zinc-100/70 transition-colors"
-          >
-            <img
-              src={fastworkGig}
-              alt={gig.title}
-              className="w-14 h-11 rounded-lg object-cover border border-zinc-200/80 shrink-0"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-zinc-900 line-clamp-1 leading-snug">
-                {gig.title}
-              </p>
-              <div className="flex items-center justify-between mt-1 gap-2">
-                <span className="text-[10px] font-medium text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200/60 shrink-0">
-                  {gig.rating} ★ • {gig.sold} Sold
-                </span>
-                <span className="text-[11px] font-bold text-zinc-900 tabular-nums truncate">
-                  {gig.price}
-                </span>
-              </div>
-            </div>
-          </a>
-        ))}
-        <p className="text-[10px] text-zinc-500 text-center font-medium">
-          +3 other active gigs (Flutter Mobile, Web Dev &amp; Figma Slicing)
-        </p>
-      </div>
+      {/* Active Gig Highlight */}
+      <a
+        href={FEATURED_GIG.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(e) => e.stopPropagation()}
+        className="flex items-center gap-3 p-2.5 rounded-xl bg-zinc-50/80 border border-zinc-200/60 mb-3 hover:bg-zinc-100/70 transition-colors"
+      >
+        <img
+          src={fastworkGig}
+          alt={FEATURED_GIG.title}
+          className="w-16 h-12 rounded-lg object-cover border border-zinc-200/80 shrink-0"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold text-zinc-900 line-clamp-2 leading-snug">
+            {FEATURED_GIG.title}
+          </p>
+          <div className="flex items-center justify-between mt-1 gap-2">
+            <span className="text-[10px] font-medium text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200/60 shrink-0">
+              {FEATURED_GIG.rating} ★ • {FEATURED_GIG.sold} Sold
+            </span>
+            <span className="text-[11px] font-bold text-zinc-900 tabular-nums truncate">
+              {FEATURED_GIG.price}
+            </span>
+          </div>
+        </div>
+      </a>
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 gap-2 mb-3">
