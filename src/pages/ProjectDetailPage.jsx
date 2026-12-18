@@ -659,87 +659,79 @@ export default function ProjectDetailPage() {
           </article>
         </Reveal>
 
-        {/* --- 2. PROBLEMS & SOLUTION CARD (Kept & Clean, tanpa "02 / Strategic Alignment") --- */}
+        {/* --- 2. PROBLEMS & SOLUTION (Hairline Editorial Comparison) --- */}
         {showChallenge && (
           <Reveal>
             <article id="challenge" className="scroll-mt-32 space-y-8">
               <div className="flex flex-col gap-2 pb-6 border-b border-zinc-200/80">
                 <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">
-                  Problem & Solution
+                  Problem &amp; Solution
                 </h2>
                 <p className="text-base text-zinc-600 max-w-2xl mt-1">
-                  Identifying structural friction within the user journey and implementing deliberate, scalable design interventions.
+                  Key user friction uncovered during research and how each design decision resolved it.
                 </p>
               </div>
 
-              {/* Comparative Dual Columns */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
-                {/* Friction Points (Problems) */}
+              {/* Hairline Editorial Columns */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+                {/* Problems */}
                 {hasProblems && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-zinc-200/60">
-                      <span className="text-xs font-semibold text-zinc-800 font-mono">
-                        Identified Friction Points
+                  <div className="border-t border-zinc-200/80">
+                    <div className="flex items-center justify-between py-3 border-b border-zinc-200/80">
+                      <span className="text-sm font-semibold text-zinc-950">
+                        Problems
                       </span>
-                      <span className="font-mono text-xs text-zinc-400 tabular-nums">
-                        0{detail.problems.length} Items
+                      <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                        {String(detail.problems.length).padStart(2, '0')} Items
                       </span>
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="divide-y divide-zinc-200/80">
                       {detail.problems.map((item, i) => (
-                        <div
-                          key={i}
-                          className="group relative rounded-2xl p-6 bg-zinc-50/70 border border-zinc-200/80 shadow-2xs transition-all duration-300 hover:bg-white hover:shadow-md hover:border-zinc-300"
-                        >
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="font-mono text-xs font-bold text-zinc-500 tabular-nums px-2.5 py-0.5 rounded-md bg-zinc-200/60">
-                              Challenge 0{i + 1}
-                            </span>
-                            {/* <span className="w-2 h-2 rounded-full bg-amber-500/80" /> */}
+                        <div key={i} className="py-5 flex gap-4 items-start">
+                          <span className="font-mono text-xs font-medium text-zinc-400 tabular-nums pt-1 shrink-0">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight mb-1.5">
+                              {item.title}
+                            </h3>
+                            <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
+                              {item.description}
+                            </p>
                           </div>
-                          <h3 className="text-lg font-semibold text-zinc-900 tracking-tight mb-2 group-hover:text-black">
-                            {item.title}
-                          </h3>
-                          <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-                            {item.description}
-                          </p>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Strategic Interventions (Solutions) */}
+                {/* Solutions */}
                 {hasSolutions && (
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-zinc-200/60">
-                      <span className="text-xs font-semibold text-emerald-800 font-mono">
-                        Strategic Interventions
+                  <div className="border-t border-zinc-950/20">
+                    <div className="flex items-center justify-between py-3 border-b border-zinc-200/80">
+                      <span className="text-sm font-semibold text-[#0066FF]">
+                        Solutions
                       </span>
-                      <span className="font-mono text-xs text-emerald-600 tabular-nums">
-                        0{detail.solutions.length} Solutions
+                      <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                        {String(detail.solutions.length).padStart(2, '0')} Items
                       </span>
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="divide-y divide-zinc-200/80">
                       {detail.solutions.map((item, i) => (
-                        <div
-                          key={i}
-                          className="group relative rounded-2xl p-6 bg-white border border-zinc-200/80 shadow-xs transition-all duration-300 hover:shadow-lg hover:border-zinc-950/20"
-                        >
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="font-mono text-xs font-bold text-emerald-800 tabular-nums px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/60">
-                              Solution 0{i + 1}
-                            </span>
-                            {/* <span className="w-2 h-2 rounded-full bg-emerald-500" /> */}
+                        <div key={i} className="py-5 flex gap-4 items-start">
+                          <span className="font-mono text-xs font-medium text-[#0066FF] tabular-nums pt-1 shrink-0">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight mb-1.5">
+                              {item.title}
+                            </h3>
+                            <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
+                              {item.description}
+                            </p>
                           </div>
-                          <h3 className="text-lg font-semibold text-zinc-950 tracking-tight mb-2">
-                            {item.title}
-                          </h3>
-                          <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-                            {item.description}
-                          </p>
                         </div>
                       ))}
                     </div>

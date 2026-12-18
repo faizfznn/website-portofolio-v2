@@ -132,7 +132,7 @@ function AboutMePage() {
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center gap-2 text-pink-500 mb-1">
                         <LuSparkle className="text-lg animate-pulse" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                        <span className="text-xs font-semibold tracking-wide text-gray-500">
                           Document
                         </span>
                       </div>{' '}
@@ -158,7 +158,7 @@ function AboutMePage() {
                     <div className="flex flex-col gap-3">
                       <div className="flex items-center gap-2 text-purple-500 mb-1">
                         <LuSparkle className="text-lg animate-pulse" />
-                        <span className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                        <span className="text-xs font-semibold tracking-wide text-gray-500">
                           Creative
                         </span>
                       </div>
