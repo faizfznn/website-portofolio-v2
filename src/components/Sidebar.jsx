@@ -1,10 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useLenis } from 'lenis/react';
 
-// MENERIMA PROPS 'items' AGAR DINAMIS
 const Sidebar = ({ items }) => {
   const lenis = useLenis();
-  // Default menu jika items tidak tersedia
   const defaultSections = [{ id: 'overview', label: 'Overview' }];
   const sections = items && items.length > 0 ? items : defaultSections;
 
@@ -12,7 +10,6 @@ const Sidebar = ({ items }) => {
   const indicatorRef = useRef(null);
   const itemsRef = useRef([]);
 
-  // Reset refs saat sections berubah
   useEffect(() => {
     itemsRef.current = itemsRef.current.slice(0, sections.length);
   }, [sections]);
@@ -27,8 +24,8 @@ const Sidebar = ({ items }) => {
         });
       },
       {
-        rootMargin: '0px 0px -50% 0px',
-        threshold: 0.1,
+        rootMargin: '-15% 0px -55% 0px',
+        threshold: 0.05,
       }
     );
 
@@ -50,46 +47,50 @@ const Sidebar = ({ items }) => {
     const activeItem = itemsRef.current[activeItemIndex];
 
     if (activeItem && indicatorRef.current) {
-      const topPosition = activeItem.offsetTop;
-      indicatorRef.current.style.transform = `translateY(${topPosition}px) translateY(5px)`;
+      indicatorRef.current.style.transform = `translateY(${activeItem.offsetTop}px)`;
+      indicatorRef.current.style.height = `${activeItem.offsetHeight}px`;
     }
   }, [activeId, sections]);
 
   return (
-    <nav className="relative">
+    <nav aria-label="Case Study Sections" className="relative border-l border-zinc-200/80">
       <div
         ref={indicatorRef}
-        className="absolute left-6 top-1 w-1 h-1 bg-black rounded-full transition-transform duration-300 ease-in-out"
+        aria-hidden="true"
+        className="absolute -left-[1.5px] top-0 w-[2px] h-5 bg-[#0066FF] rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
       />
 
-      <ul className="space-y-3 pl-6">
-        {sections.map((section, index) => (
-          <li key={section.id} ref={(el) => (itemsRef.current[index] = el)}>
-            <a
-              href={`#${section.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (lenis) {
-                  lenis.scrollTo(`#${section.id}`, {
-                    offset: 100,
-                  });
-                } else {
-                  const element = document.getElementById(section.id);
-                  if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
+      <ul className="space-y-1 pl-4">
+        {sections.map((section, index) => {
+          const isActive = activeId === section.id;
+          return (
+            <li key={section.id} ref={(el) => (itemsRef.current[index] = el)}>
+              <a
+                href={`#${section.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setActiveId(section.id);
+                  if (lenis) {
+                    lenis.scrollTo(`#${section.id}`, { offset: -112 });
+                  } else {
+                    const element = document.getElementById(section.id);
+                    if (element) {
+                      element.scrollIntoView({ behavior: 'smooth' });
+                    }
                   }
-                }
-              }}
-              className={`block text-[14px] transition-all duration-300 ease-in-out ${
-                activeId === section.id
-                  ? 'text-black font-semibold pl-4'
-                  : 'text-gray-400 font-normal pl-0 hover:text-black'
-              }`}
-            >
-              {section.label}
-            </a>
-          </li>
-        ))}
+                }}
+                aria-current={isActive ? 'location' : undefined}
+                className={`block py-1.5 text-sm transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] rounded-xs ${
+                  isActive
+                    ? 'text-zinc-950 font-semibold'
+                    : 'text-zinc-500 font-normal hover:text-zinc-950'
+                }`}
+              >
+                {section.label}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

@@ -3,8 +3,17 @@ import { useParams, Link, useLocation } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLenis } from 'lenis/react';
-import { FiCopy, FiCheck, FiArrowUp } from 'react-icons/fi';
-import { HiChevronLeft, HiExternalLink } from 'react-icons/hi';
+import {
+  FiCopy,
+  FiCheck,
+  FiArrowUp,
+  FiArrowUpRight,
+  FiX,
+  FiChevronLeft,
+  FiChevronRight,
+  FiMaximize2,
+} from 'react-icons/fi';
+import { HiChevronLeft } from 'react-icons/hi';
 import portfolioProjects from '../data/portfolioProjects.js';
 import projectDetails from '../data/projectDetails.js';
 import Reveal from '../components/Reveal';
@@ -33,73 +42,83 @@ import {
 } from 'react-icons/si';
 
 const toolIcons = {
-  Figma: <SiFigma className="text-[#F24E1E]" />,
-  Miro: <SiMiro className="text-[#050038]" />,
-  Notion: <SiNotion className="text-[#000000]" />,
-  'Google Forms': <SiGoogleforms className="text-[#673AB7]" />,
-  Maze: <SiMaze className="text-[#101828]" />,
-  ClickUp: <SiClickup className="text-[#7B68EE]" />,
-  Inkscape: <SiInkscape className="text-[#000000]" />,
-  'React.js': <SiReact className="text-[#61DAFB]" />,
-  Tailwind: <SiTailwindcss className="text-[#06B6D4]" />,
-  TypeScript: <SiTypescript className="text-[#3178C6]" />,
-  HTML: <SiHtml5 className="text-[#E34F26]" />,
-  CSS: <SiCss3 className="text-[#1572B6]" />,
-  JavaScript: <SiJavascript className="text-[#F7DF1E]" />,
-  Golang: <SiGo className="text-[#00ADD8]" />,
-  PHP: <SiPhp className="text-[#777BB4]" />,
-  Laravel: <SiLaravel className="text-[#FF2D20]" />,
+  Figma: <SiFigma className="text-[#F24E1E]" aria-hidden="true" />,
+  Miro: <SiMiro className="text-[#050038]" aria-hidden="true" />,
+  Notion: <SiNotion className="text-zinc-900" aria-hidden="true" />,
+  'Google Forms': <SiGoogleforms className="text-[#673AB7]" aria-hidden="true" />,
+  Maze: <SiMaze className="text-[#101828]" aria-hidden="true" />,
+  ClickUp: <SiClickup className="text-[#7B68EE]" aria-hidden="true" />,
+  Inkscape: <SiInkscape className="text-zinc-900" aria-hidden="true" />,
+  'React.js': <SiReact className="text-[#0EA5E9]" aria-hidden="true" />,
+  Tailwind: <SiTailwindcss className="text-[#06B6D4]" aria-hidden="true" />,
+  TypeScript: <SiTypescript className="text-[#3178C6]" aria-hidden="true" />,
+  HTML: <SiHtml5 className="text-[#E34F26]" aria-hidden="true" />,
+  CSS: <SiCss3 className="text-[#1572B6]" aria-hidden="true" />,
+  JavaScript: <SiJavascript className="text-[#CA8A04]" aria-hidden="true" />,
+  Golang: <SiGo className="text-[#00ADD8]" aria-hidden="true" />,
+  PHP: <SiPhp className="text-[#777BB4]" aria-hidden="true" />,
+  Laravel: <SiLaravel className="text-[#FF2D20]" aria-hidden="true" />,
 };
 
-// --- Sub Component: InfoRow (Original) ---
-const InfoRow = ({ label, children }) => (
-  <div className="flex flex-col md:flex-row border-b border-gray-200 py-4">
-    <span className="w-full md:w-1/4 font-semibold text-gray-500 mb-2 md:mb-0">
-      {label}
-    </span>
-    <div className="w-full md:w-3/4 text-black">{children}</div>
-  </div>
-);
+function isLightHex(hex) {
+  if (!hex || typeof hex !== 'string') return false;
+  const cleaned = hex.replace('#', '').trim();
+  const normalized =
+    cleaned.length === 3
+      ? cleaned
+          .split('')
+          .map((c) => c + c)
+          .join('')
+      : cleaned;
+  if (normalized.length !== 6) return false;
+  const r = parseInt(normalized.slice(0, 2), 16);
+  const g = parseInt(normalized.slice(2, 4), 16);
+  const b = parseInt(normalized.slice(4, 6), 16);
+  if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return false;
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance > 0.64;
+}
 
-// --- Sub Component 1: Circular Progressive Scroll to Top ---
 const ScrollToTopProgress = () => {
   const [isVisible, setIsVisible] = useState(false);
   const circleRef = useRef(null);
   const isVisibleRef = useRef(false);
 
-  const size = 48;
-  const strokeWidth = 3;
+  const size = 46;
+  const strokeWidth = 2.5;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
-  const updateProgress = useCallback((progressPercent, currentScroll) => {
-    const p = Math.min(Math.max(progressPercent, 0), 100);
-    const offset = circumference - (p / 100) * circumference;
-    if (circleRef.current) {
-      circleRef.current.style.strokeDashoffset = `${offset}px`;
-    }
+  const updateProgress = useCallback(
+    (progressPercent, currentScroll) => {
+      const p = Math.min(Math.max(progressPercent, 0), 100);
+      const offset = circumference - (p / 100) * circumference;
+      if (circleRef.current) {
+        circleRef.current.style.strokeDashoffset = `${offset}px`;
+      }
 
-    const shouldShow = currentScroll > 120;
-    if (shouldShow !== isVisibleRef.current) {
-      isVisibleRef.current = shouldShow;
-      setIsVisible(shouldShow);
-    }
-  }, [circumference]);
+      const shouldShow = currentScroll > 160;
+      if (shouldShow !== isVisibleRef.current) {
+        isVisibleRef.current = shouldShow;
+        setIsVisible(shouldShow);
+      }
+    },
+    [circumference]
+  );
 
-  // Synchronize directly with Lenis smooth scroll engine without React re-render overhead
   const lenis = useLenis((instance) => {
     if (instance) {
       updateProgress((instance.progress || 0) * 100, instance.scroll || 0);
     }
   });
 
-  // Fallback for native scroll when Lenis is not active
   useEffect(() => {
     if (lenis) return;
     const handleNativeScroll = () => {
       const totalScroll = window.scrollY || document.documentElement.scrollTop;
       const windowHeight =
-        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
       const progress = windowHeight > 0 ? (totalScroll / windowHeight) * 100 : 0;
       updateProgress(progress, totalScroll);
     };
@@ -112,14 +131,11 @@ const ScrollToTopProgress = () => {
   const scrollToTop = () => {
     if (lenis) {
       lenis.scrollTo(0, {
-        duration: 1.2,
+        duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       });
     } else {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -127,13 +143,14 @@ const ScrollToTopProgress = () => {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.8, y: 16 }}
+          type="button"
+          initial={{ opacity: 0, scale: 0.85, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 16 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, scale: 0.85, y: 12 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 flex items-center justify-center w-12 h-12 rounded-full shadow-lg bg-transparent hover:scale-105 active:scale-95 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 group cursor-pointer"
-          aria-label="Back to top"
+          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 flex items-center justify-center w-[46px] h-[46px] rounded-full shadow-md bg-white hover:scale-105 active:scale-95 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] group cursor-pointer"
+          aria-label="Back To Top"
         >
           <svg
             width={size}
@@ -141,7 +158,6 @@ const ScrollToTopProgress = () => {
             viewBox={`0 0 ${size} ${size}`}
             className="absolute inset-0 -rotate-90 pointer-events-none"
           >
-            {/* Background disc + light track */}
             <circle
               cx={size / 2}
               cy={size / 2}
@@ -150,13 +166,12 @@ const ScrollToTopProgress = () => {
               strokeWidth={strokeWidth}
               fill="#FFFFFF"
             />
-            {/* Real-time progressive stroke updated via direct DOM ref */}
             <circle
               ref={circleRef}
               cx={size / 2}
               cy={size / 2}
               r={radius}
-              stroke="#18181B"
+              stroke="#0A0A0B"
               strokeWidth={strokeWidth}
               fill="transparent"
               strokeDasharray={circumference}
@@ -164,26 +179,21 @@ const ScrollToTopProgress = () => {
               strokeLinecap="round"
             />
           </svg>
-          <FiArrowUp className="relative z-10 w-4 h-4 text-zinc-800 group-hover:text-black group-hover:-translate-y-0.5 transition-transform duration-200" />
+          <FiArrowUp
+            className="relative z-10 w-4 h-4 text-zinc-800 group-hover:text-zinc-950 transition-colors"
+            aria-hidden="true"
+          />
         </motion.button>
       )}
     </AnimatePresence>
   );
 };
 
-// --- Sub Component: ColorPalette (Original Accordion Ribbon) ---
 const ColorPalette = ({ colors }) => {
   const [activeIndex, setActiveIndex] = useState(null);
   const [copiedHex, setCopiedHex] = useState('');
   const hasManyColors = colors.length > 3;
-  const activeGrow = hasManyColors ? 1.6 : 3;
-  const panelPaddingClass = hasManyColors ? 'p-4 md:p-4' : 'p-5 md:p-7';
-  const titleTextClass = hasManyColors
-    ? 'text-[11px] md:text-[16px]'
-    : 'text-[12px] md:text-[18px]';
-  const hexTextClass = hasManyColors
-    ? 'text-[9px] md:text-[11px]'
-    : 'text-[8px] md:text-[12px]';
+  const activeGrow = hasManyColors ? 1.45 : 2.1;
 
   const handleCopy = async (hex) => {
     try {
@@ -191,19 +201,59 @@ const ColorPalette = ({ colors }) => {
       setCopiedHex(hex);
       setTimeout(() => setCopiedHex(''), 1500);
     } catch {
-      // ignore
+      // Clipboard write unavailable in non-secure context
     }
   };
 
   return (
     <div
-      className="w-full overflow-hidden rounded-2xl"
+      className="w-full overflow-hidden rounded-2xl border border-zinc-200/80 bg-white"
       onMouseLeave={() => setActiveIndex(null)}
     >
-      <div className="flex h-[300px] overflow-hidden rounded-2xl">
+      {/* Mobile: Stacked Horizontal Strips (No Truncation) */}
+      <div className="flex flex-col sm:hidden divide-y divide-black/5">
+        {colors.map((color, index) => {
+          const lightBg = isLightHex(color.hex);
+          const wasCopied = copiedHex === color.hex;
+
+          return (
+            <button
+              key={`mobile-${color.hex}-${index}`}
+              type="button"
+              onClick={() => handleCopy(color.hex)}
+              aria-label={`Copy ${color.name} Hex ${color.hex}`}
+              className="flex items-center justify-between px-4 py-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066FF]"
+              style={{
+                backgroundColor: color.hex,
+                color: lightBg ? '#0A0A0B' : '#FFFFFF',
+              }}
+            >
+              <span className="text-sm font-semibold tracking-tight">
+                {color.name}
+              </span>
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tabular-nums">
+                {wasCopied ? (
+                  <>
+                    <FiCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <span>{color.hex}</span>
+                    <FiCopy className="w-3.5 h-3.5 opacity-75" aria-hidden="true" />
+                  </>
+                )}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Desktop / Tablet: Interactive Expandable Ribbon */}
+      <div className="hidden sm:flex h-[300px] overflow-hidden">
         {colors.map((color, index) => {
           const isActive = activeIndex === index;
-          const isLightColor = color.hex.toLowerCase() === '#ffffff';
+          const lightBg = isLightHex(color.hex);
           const wasCopied = copiedHex === color.hex;
 
           return (
@@ -213,29 +263,32 @@ const ColorPalette = ({ colors }) => {
               onMouseEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
               onClick={() => handleCopy(color.hex)}
-              className={`group relative flex h-full min-w-0 flex-1 ${panelPaddingClass} text-left transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] focus:outline-none`}
+              aria-label={`Copy ${color.name} Hex ${color.hex}`}
+              className={`group relative flex h-full min-w-[84px] flex-1 p-3 text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066FF] cursor-pointer ${
+                index > 0 ? 'border-l border-black/5' : ''
+              }`}
               style={{
                 backgroundColor: color.hex,
-                color: isLightColor ? '#212121' : '#ffffff',
+                color: lightBg ? '#0A0A0B' : '#FFFFFF',
                 flexGrow: isActive ? activeGrow : 1,
               }}
             >
               <div className="relative z-10 flex h-full w-full flex-col justify-between">
-                <h4
-                  className={`${titleTextClass} pr-1 font-semibold leading-tight tracking-tight`}
-                >
+                <h4 className="text-xs font-semibold leading-tight tracking-tight whitespace-nowrap">
                   {color.name}
                 </h4>
 
-                <p className={`${hexTextClass} font-semibold`}>{color.hex}</p>
+                <p className="font-mono text-[11px] font-medium tabular-nums opacity-90">
+                  {color.hex}
+                </p>
               </div>
 
               {isActive && (
-                <span className="absolute left-1/2 top-1/2 z-20 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-[#2B2B2B] shadow-lg border border-black/10 backdrop-blur transition-transform duration-200 group-hover:scale-95">
+                <span className="absolute left-1/2 top-1/2 z-20 inline-flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-zinc-950 border border-zinc-200/80 shadow-sm whitespace-nowrap">
                   {wasCopied ? (
-                    <FiCheck className="text-base" />
+                    <FiCheck className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                   ) : (
-                    <FiCopy className="text-base" />
+                    <FiCopy className="w-3.5 h-3.5" aria-hidden="true" />
                   )}
                   {wasCopied ? 'Copied' : 'Copy'}
                 </span>
@@ -245,6 +298,101 @@ const ColorPalette = ({ colors }) => {
         })}
       </div>
     </div>
+  );
+};
+
+const ImageLightbox = ({ images, activeIndex, onClose, onNavigate }) => {
+  useEffect(() => {
+    if (activeIndex === null) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft' && images.length > 1) {
+        onNavigate((activeIndex - 1 + images.length) % images.length);
+      }
+      if (e.key === 'ArrowRight' && images.length > 1) {
+        onNavigate((activeIndex + 1) % images.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeIndex, images.length, onClose, onNavigate]);
+
+  const current = activeIndex !== null ? images[activeIndex] : null;
+
+  return (
+    <AnimatePresence>
+      {current && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={current.alt || 'Image Preview'}
+          className="fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-xs flex flex-col items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            className="w-full max-w-6xl flex items-center justify-between text-white mb-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="font-mono text-xs text-zinc-400 tabular-nums">
+                {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                {String(images.length).padStart(2, '0')}
+              </span>
+              <span className="text-sm font-medium text-zinc-200 truncate">
+                {current.alt}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close Image Preview"
+              className="w-9 h-9 rounded-full border border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <FiX className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div
+            className="relative w-full max-w-6xl flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={() =>
+                  onNavigate((activeIndex - 1 + images.length) % images.length)
+                }
+                aria-label="Previous Image"
+                className="hidden sm:inline-flex absolute left-0 -translate-x-12 w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900/90 text-white hover:bg-zinc-800 items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <FiChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+            )}
+
+            <img
+              src={current.src}
+              alt={current.alt}
+              className="max-h-[78vh] w-auto max-w-full rounded-xl border border-zinc-800 object-contain bg-zinc-900"
+            />
+
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={() => onNavigate((activeIndex + 1) % images.length)}
+                aria-label="Next Image"
+                className="hidden sm:inline-flex absolute right-0 translate-x-12 w-10 h-10 rounded-full border border-zinc-700 bg-zinc-900/90 text-white hover:bg-zinc-800 items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <FiChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
@@ -259,6 +407,10 @@ export default function ProjectDetailPage() {
   const [detailState, setDetailState] = useState(null);
   const [allProjects, setAllProjects] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [lightboxState, setLightboxState] = useState({
+    images: [],
+    activeIndex: null,
+  });
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -306,7 +458,10 @@ export default function ProjectDetailPage() {
             problems: detData.problems || [],
             solutions: detData.solutions || [],
             colors: detData.colors || [],
-            typography: detData.typography || { fontFamily: 'Inter', description: '' },
+            typography: detData.typography || {
+              fontFamily: 'Inter',
+              description: '',
+            },
             designSystemImages: detData.design_system_images || [],
             logoImages: detData.logo_images || [],
             bentoImages: detData.bento_images || [],
@@ -330,6 +485,7 @@ export default function ProjectDetailPage() {
             sorted.map((p) => ({
               id: p.id,
               appName: p.app_name,
+              section: p.section,
               primaryColor: p.primary_color,
               logo: p.logo_url,
             }))
@@ -355,6 +511,7 @@ export default function ProjectDetailPage() {
           portfolioProjects.map((p) => ({
             id: p.id,
             appName: p.appName,
+            section: p.section,
             primaryColor: p.primaryColor,
             logo: p.logo,
           }))
@@ -415,9 +572,11 @@ export default function ProjectDetailPage() {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#FAFAFA]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-10 h-10 border-4 border-gray-200 border-t-black rounded-full animate-spin" />
-          <p className="text-gray-500 font-medium">Loading details...</p>
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-8 h-8 border-2 border-zinc-200 border-t-zinc-950 rounded-full animate-spin" />
+          <p className="text-sm text-zinc-500 font-medium">
+            Loading Case Study...
+          </p>
         </div>
       </div>
     );
@@ -425,31 +584,35 @@ export default function ProjectDetailPage() {
 
   if (!portfolioProject || !detail) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-center p-8 text-gray-600 mt-[92px]">
+      <div className="min-h-screen flex flex-col items-center justify-center text-center p-8 text-zinc-600 mt-[92px]">
         <NotFoundPage />
       </div>
     );
   }
 
-  // --- Condition Checks & Section Visibility ---
   const hasProblems = detail.problems && detail.problems.length > 0;
   const hasSolutions = detail.solutions && detail.solutions.length > 0;
   const showChallenge = hasProblems || hasSolutions;
+  const isPairedChallenge =
+    hasProblems &&
+    hasSolutions &&
+    detail.problems.length === detail.solutions.length;
 
   const isDummyColor = detail.colors?.[0]?.hex === '#2C3E50';
   const hasColors = detail.colors && detail.colors.length > 0 && !isDummyColor;
-  const hasTypography = detail.typography && detail.typography.fontFamily;
-  const hasDesignImages = detail.designSystemImages && detail.designSystemImages.length > 0;
+  const hasTypography = Boolean(detail.typography && detail.typography.fontFamily);
+  const hasDesignImages =
+    detail.designSystemImages && detail.designSystemImages.length > 0;
   const showDesignSystemContent = hasColors || hasTypography || hasDesignImages;
 
   const showLogoContent =
-    (detail.logoImages && detail.logoImages.length > 0) || portfolioProject.logo;
+    (detail.logoImages && detail.logoImages.length > 0) ||
+    Boolean(portfolioProject.logo);
   const showVisuals = showDesignSystemContent || showLogoContent;
 
   const showResult = detail.bentoImages && detail.bentoImages.length > 0;
-  const showPrototype = detail.figmaLink && detail.figmaLink !== '#';
+  const showPrototype = Boolean(detail.figmaLink && detail.figmaLink !== '#');
 
-  // --- Sidebar Items Construction ---
   const sidebarItems = [
     { id: 'overview', label: 'Overview' },
     ...(showChallenge ? [{ id: 'challenge', label: 'Problem & Solution' }] : []),
@@ -462,7 +625,7 @@ export default function ProjectDetailPage() {
     if (count === 1) return 'grid-cols-1';
     if (count === 2) return 'grid-cols-1 sm:grid-cols-2';
     if (count === 3) return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
-    return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
+    return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
   };
 
   const designSystemGridClass = getGridColsClass(
@@ -471,86 +634,106 @@ export default function ProjectDetailPage() {
 
   const logoImagesToRender =
     detail.logoImages && detail.logoImages.length > 0
-      ? detail.logoImages.map((item) => ({ ...item, src: portfolioProject.logo || item.src }))
+      ? detail.logoImages.map((item) => ({
+          ...item,
+          src: portfolioProject.logo || item.src,
+        }))
       : portfolioProject.logo
         ? [{ src: portfolioProject.logo, label: 'Primary Brandmark' }]
         : [];
 
+  const toolList = detail.tools
+    ? detail.tools
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+    : [];
+
+  const resultLightboxImages = (detail.bentoImages || []).map((src, idx) => ({
+    src,
+    alt: `${portfolioProject.appName} Screen ${String(idx + 1).padStart(2, '0')}`,
+  }));
+
+  const componentLightboxImages = (detail.designSystemImages || []).map(
+    (src, idx) => ({
+      src,
+      alt: `${portfolioProject.appName} Component ${String(idx + 1).padStart(2, '0')}`,
+    })
+  );
+
+  const openLightbox = (images, index) => {
+    setLightboxState({ images, activeIndex: index });
+  };
+
   return (
     <div
-      className="w-full max-w-7xl mx-auto p-6 md:p-12 grid grid-cols-1 lg:grid-cols-4 gap-12 mt-[92px]"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mt-[88px]"
       style={{ fontFamily: '"Inter", sans-serif' }}
     >
-      {/* === Left Sticky Sidebar Navigation === */}
-      <aside className="hidden lg:block lg:col-span-1 lg:sticky lg:top-1/2 lg:-translate-y-1/2 self-start">
-        <Sidebar items={sidebarItems} />
+      {/* Left Sticky Editorial Sidebar (Desktop) */}
+      <aside className="hidden lg:flex lg:flex-col lg:col-span-3 lg:sticky lg:top-28 self-start gap-8">
         <Link
           to={backPath}
-          className="mt-8 flex items-center gap-1 text-[14px] text-gray-500 hover:text-black transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-950 transition-colors w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] rounded-md"
         >
-          <HiChevronLeft className="text-lg" />
-          <span>Back to {backLabel}</span>
+          <HiChevronLeft className="w-4 h-4" aria-hidden="true" />
+          <span>Back To {backLabel}</span>
         </Link>
+
+        <div className="space-y-3">
+          <p className="text-xs font-medium text-zinc-400">On This Page</p>
+          <Sidebar items={sidebarItems} />
+        </div>
       </aside>
 
-      {/* === Right Content === */}
-      <section className="lg:col-span-3 space-y-20">
-        {/* --- Hero Image (Original) --- */}
-        <Reveal>
-          <div className="space-y-6">
-            <header className="space-y-2">
-              <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-zinc-950">
+      {/* Main Case Study Column */}
+      <section className="lg:col-span-9 space-y-16 md:space-y-20">
+        {/* Top Mobile Back Bar + Hero */}
+        <div className="space-y-6">
+          <div className="flex items-center justify-between gap-4 pb-4 border-b border-zinc-200/80 lg:border-b-0 lg:pb-0">
+            <Link
+              to={backPath}
+              className="lg:hidden inline-flex items-center gap-1 text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors"
+            >
+              <HiChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <span>Back To {backLabel}</span>
+            </Link>
+
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-zinc-500 ml-auto lg:ml-0">
+              <span>{portfolioProject.section || 'Case Study'}</span>
+              <span className="text-zinc-300" aria-hidden="true">
+                /
+              </span>
+              <span className="font-mono tabular-nums">
+                {portfolioProject.year}
+              </span>
+            </div>
+          </div>
+
+          <header className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-2.5 max-w-2xl">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-zinc-950 leading-[1.1]">
                 {portfolioProject.appName}
               </h1>
               {portfolioProject.title &&
                 portfolioProject.title !== portfolioProject.appName && (
-                  <p className="text-base md:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                  <p className="text-base sm:text-lg text-zinc-600 leading-relaxed">
                     {portfolioProject.title}
                   </p>
                 )}
-            </header>
-            <div className="w-full h-auto md:h-[500px] overflow-hidden rounded-3xl bg-[#FAFAFA]">
-              <img
-                src={portfolioProject.image}
-                alt={`${portfolioProject.appName} — case study by Muhammad Faiz Fauzan`}
-                className="w-full h-full object-cover"
-                decoding="async"
-                loading="eager"
-              />
             </div>
-          </div>
-        </Reveal>
 
-        {/* --- Overview Section (Original Layout & InfoRows) --- */}
-        <Reveal>
-          <article id="overview" className="scroll-mt-32">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-gray-200">
-              <h2 className="text-3xl md:text-4xl font-bold text-black">
-                Overview
-              </h2>
-              <div className="flex flex-row gap-4">
+            {(detail.websiteLink || detail.githubLink) && (
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                 {detail.websiteLink && (
                   <a
                     href={detail.websiteLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="
-                      relative w-full sm:w-fit h-14 px-8 rounded-[24px] 
-                      border border-[#CAD3DC] bg-white text-black 
-                      text-[16px] font-normal group inline-flex items-center justify-center
-                      overflow-hidden transition-colors duration-300 hover:border-black
-                    "
+                    className="inline-flex h-10 px-5 rounded-full bg-[#0A0A0B] text-white text-sm font-medium items-center gap-1.5 hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2"
                   >
-                    <span className="relative inline-flex items-center overflow-hidden h-[1.5em]">
-                      <span className="inline-flex items-center gap-2 transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                        Visit Website
-                        <HiExternalLink className="text-lg" />
-                      </span>
-                      <span className="absolute left-0 top-0 w-full h-full inline-flex items-center justify-center gap-2 translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
-                        Visit Website
-                        <HiExternalLink className="text-lg" />
-                      </span>
-                    </span>
+                    <span>Visit Website</span>
+                    <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 )}
 
@@ -559,252 +742,389 @@ export default function ProjectDetailPage() {
                     href={detail.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="
-                      relative w-full sm:w-fit h-14 px-8 rounded-[24px] 
-                      border border-[#CAD3DC] bg-white text-black 
-                      text-[16px] font-normal group inline-flex items-center justify-center
-                      overflow-hidden transition-colors duration-300 hover:border-black
-                    "
+                    className="inline-flex h-10 px-5 rounded-full border border-zinc-300 bg-white text-zinc-950 text-sm font-medium items-center gap-1.5 hover:border-zinc-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] focus-visible:ring-offset-2"
                   >
-                    <span className="relative inline-flex items-center overflow-hidden h-[1.5em]">
-                      <span className="inline-flex items-center gap-2 transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                        Visit Github
-                        <HiExternalLink className="text-lg" />
-                      </span>
-                      <span className="absolute left-0 top-0 w-full h-full inline-flex items-center justify-center gap-2 translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
-                        Visit Github
-                        <HiExternalLink className="text-lg" />
-                      </span>
-                    </span>
+                    <span>Visit GitHub</span>
+                    <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 )}
               </div>
+            )}
+          </header>
+
+          <div className="w-full overflow-hidden rounded-2xl bg-[#F4F4F5] border border-zinc-200/80 aspect-[16/10]">
+            <img
+              src={portfolioProject.image}
+              alt={`${portfolioProject.appName} — Case Study By Muhammad Faiz Fauzan`}
+              className="w-full h-full object-cover"
+              decoding="async"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+        {/* 1. Overview & Hairline Specification Strip */}
+        <Reveal>
+          <article id="overview" className="scroll-mt-32 space-y-8">
+            <div className="space-y-4">
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                Overview
+              </h2>
+              <p className="text-base sm:text-lg text-zinc-700 leading-relaxed max-w-3xl">
+                {detail.overview}
+              </p>
             </div>
 
-            <div className="pt-8">
-              <InfoRow label="Description">
-                <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-                  {detail.overview}
+            <div className="grid grid-cols-1 sm:grid-cols-2 border-y border-zinc-200/80 divide-y sm:divide-y-0">
+              {/* Role */}
+              <div className="py-5 sm:pr-6 sm:border-b sm:border-r border-zinc-200/80 space-y-2">
+                <h3 className="text-xs font-medium text-zinc-500">My Role</h3>
+                {detail.role && detail.role.length > 0 ? (
+                  <ul className="space-y-1 text-sm text-zinc-900">
+                    {detail.role.map((r, i) => (
+                      <li key={i} className="leading-snug">
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm text-zinc-500">Product Design</p>
+                )}
+              </div>
+
+              {/* Timeline */}
+              <div className="py-5 sm:pl-6 sm:border-b border-zinc-200/80 space-y-2">
+                <h3 className="text-xs font-medium text-zinc-500">Timeline</h3>
+                <p className="text-sm font-medium text-zinc-900 tabular-nums">
+                  {detail.timeline || portfolioProject.year}
                 </p>
-              </InfoRow>
+              </div>
 
-              <InfoRow label="Team">
-                <div className="flex -space-x-2">
-                  {detail.team.map((member, i) => (
-                    <a
-                      key={i}
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="relative group"
-                    >
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        title={member.name}
-                        className="w-12 h-12 rounded-full border-2 border-white object-cover transition-transform duration-300 group-hover:scale-110"
-                      />
-                      <div className="absolute left-1/2 top-full mt-2 -translate-x-1/2 w-max whitespace-nowrap bg-white rounded-xl shadow-md p-3 scale-0 group-hover:scale-100 transition-all duration-200 pointer-events-none z-10">
-                        <p className="text-sm font-semibold text-black text-center">
-                          {member.name}
-                        </p>
-                        <p className="text-xs text-gray-600 text-center">
-                          {member.role}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </InfoRow>
-
-              <InfoRow label="My Role">
-                <ul className="list-disc pl-5 space-y-1">
-                  {detail.role.map((r, i) => (
-                    <li key={i}>{r}</li>
-                  ))}
-                </ul>
-              </InfoRow>
-
-              <InfoRow label="Timeline">
-                <p>{detail.timeline}</p>
-              </InfoRow>
-
-              <InfoRow label="Tools Used">
-                <div className="flex flex-wrap gap-4 items-center mt-1">
-                  {detail.tools.split(', ').map((tool) => {
-                    const toolName = tool.trim();
-                    const icon = toolIcons[toolName];
-
-                    return (
-                      <div
-                        key={toolName}
-                        className="group relative flex flex-col items-center"
-                      >
-                        <div className="text-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1">
-                          {icon || (
-                            <span className="text-[14px] font-medium text-gray-400">
-                              {toolName}
+              {/* Team */}
+              <div className="py-5 sm:pr-6 sm:border-r border-zinc-200/80 space-y-2.5">
+                <h3 className="text-xs font-medium text-zinc-500">Team</h3>
+                {detail.team && detail.team.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {detail.team.map((member, i) => {
+                      const MemberTag = member.linkedin ? 'a' : 'div';
+                      const memberProps = member.linkedin
+                        ? {
+                            href: member.linkedin,
+                            target: '_blank',
+                            rel: 'noopener noreferrer',
+                          }
+                        : {};
+                      return (
+                        <MemberTag
+                          key={i}
+                          {...memberProps}
+                          className="inline-flex items-center gap-2 pr-3 pl-1 py-1 rounded-full bg-white border border-zinc-200/80 hover:border-zinc-300 transition-colors"
+                        >
+                          <img
+                            src={member.image}
+                            alt={member.name}
+                            width="24"
+                            height="24"
+                            className="w-6 h-6 rounded-full object-cover border border-zinc-100"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <div className="leading-tight">
+                            <span className="block text-xs font-medium text-zinc-900">
+                              {member.name}
                             </span>
-                          )}
-                        </div>
-                        <span className="absolute -top-8 left-1/2 -translate-x-1/2 scale-0 group-hover:scale-100 transition-all duration-200 bg-black text-white text-[10px] px-2 py-1 rounded shadow-lg pointer-events-none whitespace-nowrap z-10">
-                          {toolName}
-                        </span>
-                      </div>
+                            {member.role && (
+                              <span className="block text-[10px] text-zinc-500">
+                                {member.role}
+                              </span>
+                            )}
+                          </div>
+                        </MemberTag>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="text-sm text-zinc-700">Solo Project</p>
+                )}
+              </div>
+
+              {/* Tools Used */}
+              <div className="py-5 sm:pl-6 space-y-2.5">
+                <h3 className="text-xs font-medium text-zinc-500">
+                  Tools Used
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {toolList.map((toolName) => {
+                    const icon = toolIcons[toolName];
+                    return (
+                      <span
+                        key={toolName}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-zinc-200/80 text-xs font-medium text-zinc-800"
+                      >
+                        {icon && <span className="text-sm">{icon}</span>}
+                        <span>{toolName}</span>
+                      </span>
                     );
                   })}
                 </div>
-              </InfoRow>
+              </div>
             </div>
           </article>
         </Reveal>
 
-        {/* --- 2. PROBLEMS & SOLUTION (Hairline Editorial Comparison) --- */}
+        {/* 2. Problem & Solution (Paired Hairline Editorial Comparison) */}
         {showChallenge && (
           <Reveal>
-            <article id="challenge" className="scroll-mt-32 space-y-8">
-              <div className="flex flex-col gap-2 pb-6 border-b border-zinc-200/80">
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">
+            <article id="challenge" className="scroll-mt-32 space-y-6">
+              <div className="space-y-2">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
                   Problem &amp; Solution
                 </h2>
-                <p className="text-base text-zinc-600 max-w-2xl mt-1">
-                  Key user friction uncovered during research and how each design decision resolved it.
+                <p className="text-sm sm:text-base text-zinc-600 max-w-2xl">
+                  Key user friction uncovered during research and how each
+                  design decision resolved it.
                 </p>
               </div>
 
-              {/* Hairline Editorial Columns */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-                {/* Problems */}
-                {hasProblems && (
-                  <div className="border-t border-zinc-200/80">
-                    <div className="flex items-center justify-between py-3 border-b border-zinc-200/80">
-                      <span className="text-sm font-semibold text-zinc-950">
-                        Problems
-                      </span>
-                      <span className="font-mono text-xs text-zinc-500 tabular-nums">
+              {isPairedChallenge ? (
+                <div className="border-y border-zinc-200/80 divide-y divide-zinc-200/80">
+                  <div className="hidden lg:grid lg:grid-cols-2 gap-10 py-3 text-xs font-semibold">
+                    <div className="flex items-center justify-between text-zinc-950">
+                      <span>Problems</span>
+                      <span className="font-mono font-normal text-zinc-500 tabular-nums">
                         {String(detail.problems.length).padStart(2, '0')} Items
                       </span>
                     </div>
-
-                    <div className="divide-y divide-zinc-200/80">
-                      {detail.problems.map((item, i) => (
-                        <div key={i} className="py-5 flex gap-4 items-start">
-                          <span className="font-mono text-xs font-medium text-zinc-400 tabular-nums pt-1 shrink-0">
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                          <div className="min-w-0">
-                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight mb-1.5">
-                              {item.title}
-                            </h3>
-                            <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-                              {item.description}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Solutions */}
-                {hasSolutions && (
-                  <div className="border-t border-zinc-950/20">
-                    <div className="flex items-center justify-between py-3 border-b border-zinc-200/80">
-                      <span className="text-sm font-semibold text-[#0066FF]">
-                        Solutions
-                      </span>
-                      <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                    <div className="flex items-center justify-between text-[#0066FF]">
+                      <span>Solutions</span>
+                      <span className="font-mono font-normal text-zinc-500 tabular-nums">
                         {String(detail.solutions.length).padStart(2, '0')} Items
                       </span>
                     </div>
+                  </div>
 
-                    <div className="divide-y divide-zinc-200/80">
-                      {detail.solutions.map((item, i) => (
-                        <div key={i} className="py-5 flex gap-4 items-start">
-                          <span className="font-mono text-xs font-medium text-[#0066FF] tabular-nums pt-1 shrink-0">
-                            {String(i + 1).padStart(2, '0')}
+                  {detail.problems.map((problem, i) => {
+                    const solution = detail.solutions[i];
+                    const indexLabel = String(i + 1).padStart(2, '0');
+                    return (
+                      <div
+                        key={i}
+                        className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10 py-6"
+                      >
+                        <div className="flex gap-4 items-start">
+                          <span className="font-mono text-xs font-medium text-zinc-400 tabular-nums pt-1 shrink-0">
+                            {indexLabel}
                           </span>
-                          <div className="min-w-0">
-                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight mb-1.5">
-                              {item.title}
+                          <div className="min-w-0 space-y-1.5">
+                            <span className="lg:hidden inline-block text-xs font-medium text-zinc-500">
+                              Problem
+                            </span>
+                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight">
+                              {problem.title}
                             </h3>
-                            <p className="text-sm md:text-base text-zinc-600 leading-relaxed">
-                              {item.description}
+                            <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+                              {problem.description}
                             </p>
                           </div>
                         </div>
-                      ))}
+
+                        <div className="flex gap-4 items-start lg:border-l lg:border-zinc-200/70 lg:pl-8">
+                          <span className="font-mono text-xs font-medium text-[#0066FF] tabular-nums pt-1 shrink-0">
+                            {indexLabel}
+                          </span>
+                          <div className="min-w-0 space-y-1.5">
+                            <span className="lg:hidden inline-block text-xs font-medium text-[#0066FF]">
+                              Solution
+                            </span>
+                            <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight">
+                              {solution.title}
+                            </h3>
+                            <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+                              {solution.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+                  {hasProblems && (
+                    <div className="border-t border-zinc-200/80">
+                      <div className="flex items-center justify-between py-3 border-b border-zinc-200/80">
+                        <span className="text-sm font-semibold text-zinc-950">
+                          Problems
+                        </span>
+                        <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                          {String(detail.problems.length).padStart(2, '0')} Items
+                        </span>
+                      </div>
+                      <div className="divide-y divide-zinc-200/80">
+                        {detail.problems.map((item, i) => (
+                          <div key={i} className="py-5 flex gap-4 items-start">
+                            <span className="font-mono text-xs font-medium text-zinc-400 tabular-nums pt-1 shrink-0">
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <div className="min-w-0">
+                              <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight mb-1.5">
+                                {item.title}
+                              </h3>
+                              <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+                                {item.description}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
+                  )}
+
+                  {hasSolutions && (
+                    <div className="border-t border-zinc-950/20">
+                      <div className="flex items-center justify-between py-3 border-b border-zinc-200/80">
+                        <span className="text-sm font-semibold text-[#0066FF]">
+                          Solutions
+                        </span>
+                        <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                          {String(detail.solutions.length).padStart(2, '0')}{' '}
+                          Items
+                        </span>
+                      </div>
+                      <div className="divide-y divide-zinc-200/80">
+                        {detail.solutions.map((item, i) => (
+                          <div key={i} className="py-5 flex gap-4 items-start">
+                            <span className="font-mono text-xs font-medium text-[#0066FF] tabular-nums pt-1 shrink-0">
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <div className="min-w-0">
+                              <h3 className="text-base sm:text-lg font-semibold text-zinc-950 tracking-tight mb-1.5">
+                                {item.title}
+                              </h3>
+                              <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+                                {item.description}
+                              </p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </article>
           </Reveal>
         )}
 
-        {/* --- GROUP 2: VISUAL IDENTITY (Design System + Logo) --- */}
+        {/* 3. Visual Identity (Design System + Logo) */}
         {showVisuals && (
-          <div id="visuals" className="scroll-mt-32 space-y-16">
-            {/* Design System Content (Colors & Typography Reverted to Original Style) */}
+          <div id="visuals" className="scroll-mt-32 space-y-14">
             {showDesignSystemContent && (
               <Reveal>
-                <article className="flex flex-col">
-                  <h2 className="text-3xl md:text-4xl font-bold text-black mb-10">
-                    Design System
-                  </h2>
+                <article className="space-y-8">
+                  <div className="space-y-2 pb-4 border-b border-zinc-200/80">
+                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                      Design System
+                    </h2>
+                    <p className="text-sm sm:text-base text-zinc-600">
+                      Foundational color tokens, typeface hierarchy, and reusable
+                      UI components.
+                    </p>
+                  </div>
 
                   {(hasColors || hasTypography) && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                       {hasColors && (
-                        <div>
-                          <h3 className="text-xl font-semibold mb-3">
-                            Color Palette
-                          </h3>
+                        <div className="flex flex-col gap-3">
+                          <div className="flex items-baseline justify-between">
+                            <h3 className="text-base font-semibold text-zinc-950">
+                              Color Palette
+                            </h3>
+                            <span className="text-xs text-zinc-500">
+                              Click Swatch To Copy
+                            </span>
+                          </div>
                           <ColorPalette colors={detail.colors} />
                         </div>
                       )}
+
                       {hasTypography && (
-                        <div>
-                          <h3 className="text-xl font-semibold mb-3">
-                            Typography
-                          </h3>
-                          <p
-                            className="text-5xl font-bold mb-1"
-                            style={{ fontFamily: detail.typography.fontFamily }}
-                          >
-                            Aa
-                          </p>
-                          <p className="text-lg font-semibold mb-2">
-                            {detail.typography.fontFamily}
-                          </p>
-                          <p className="text-base text-gray-700">
-                            {detail.typography.description}
-                          </p>
+                        <div className="flex flex-col gap-3">
+                          <div className="flex items-baseline justify-between">
+                            <h3 className="text-base font-semibold text-zinc-950">
+                              Typography
+                            </h3>
+                            <span className="font-mono text-xs text-zinc-500">
+                              {detail.typography.fontFamily}
+                            </span>
+                          </div>
+                          <div className="flex-1 min-h-[280px] sm:min-h-[300px] rounded-2xl border border-zinc-200/80 bg-white p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                              <p
+                                className="text-5xl sm:text-6xl font-semibold tracking-tight text-zinc-950 leading-none"
+                                style={{
+                                  fontFamily: detail.typography.fontFamily,
+                                }}
+                              >
+                                Aa Bb Cc
+                              </p>
+                              <p
+                                className="text-lg text-zinc-400 mt-3 tracking-wide tabular-nums"
+                                style={{
+                                  fontFamily: detail.typography.fontFamily,
+                                }}
+                              >
+                                0123456789
+                              </p>
+                            </div>
+                            <div className="pt-5 border-t border-zinc-100 space-y-1">
+                              <p className="text-base font-semibold text-zinc-950">
+                                {detail.typography.fontFamily}
+                              </p>
+                              {detail.typography.description && (
+                                <p className="text-sm text-zinc-600 leading-relaxed">
+                                  {detail.typography.description}
+                                </p>
+                              )}
+                            </div>
+                          </div>
                         </div>
                       )}
                     </div>
                   )}
 
-                  {/* 4. UI Components & Icons (Kept) */}
                   {hasDesignImages && (
-                    <div className="mt-8 flex flex-col">
-                      <h3 className="text-xl font-semibold mb-6">
-                        Components & Icons
+                    <div className="space-y-4 pt-2">
+                      <h3 className="text-base font-semibold text-zinc-950">
+                        Components &amp; Icons
                       </h3>
-                      <div className={`grid ${designSystemGridClass} gap-6`}>
+                      <div className={`grid ${designSystemGridClass} gap-4`}>
                         {detail.designSystemImages.map((imgSrc, i) => (
-                          <div
+                          <button
                             key={i}
-                            className="group relative rounded-xl overflow-hidden bg-white border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300 aspect-4/3 flex items-center justify-center p-4"
+                            type="button"
+                            onClick={() =>
+                              openLightbox(componentLightboxImages, i)
+                            }
+                            aria-label={`Inspect Component ${i + 1}`}
+                            className="group relative rounded-2xl overflow-hidden bg-white border border-zinc-200/80 hover:border-zinc-300 transition-colors duration-200 aspect-[4/3] flex items-center justify-center p-4 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
                           >
                             <img
                               src={imgSrc}
-                              alt={`Design System ${i + 1}`}
-                              className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                              alt={`${portfolioProject.appName} Design System ${i + 1}`}
+                              width="640"
+                              height="480"
+                              className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                               loading="lazy"
                               decoding="async"
                             />
-                          </div>
+                            <span className="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/95 border border-zinc-200/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                              <FiMaximize2
+                                className="w-3.5 h-3.5 text-zinc-700"
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </button>
                         ))}
                       </div>
                     </div>
@@ -813,48 +1133,43 @@ export default function ProjectDetailPage() {
               </Reveal>
             )}
 
-            {/* 3. Brand Identity & Logomark (Kept: Dual Light & Dark Canvas Exhibition Frames) */}
             {showLogoContent && (
               <Reveal>
-                <article className="flex flex-col">
-                  <h2 className="text-xl font-semibold mb-6">
-                    Logo
-                  </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <article className="space-y-4">
+                  <h3 className="text-base font-semibold text-zinc-950">
+                    Brand Identity &amp; Logo
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {logoImagesToRender.map((logo, idx) => (
                       <React.Fragment key={logo.label + '-' + idx}>
-                        {/* Light Canvas Frame */}
-                        <div className="group relative rounded-3xl p-8 sm:p-12 bg-zinc-50/80 border border-zinc-200/80 shadow-xs flex flex-col items-center justify-center min-h-[220px] overflow-hidden transition-all duration-300 hover:shadow-md">
-                          <div className="absolute top-4 left-4 font-mono text-[11px] text-zinc-400 font-medium">
-                            {logo.label || 'Brandmark'} — Light Surface
-                          </div>
+                        <div className="relative rounded-2xl p-8 sm:p-12 bg-white border border-zinc-200/80 flex flex-col items-center justify-center min-h-[210px] overflow-hidden">
+                          <span className="absolute top-4 left-4 text-xs font-medium text-zinc-400">
+                            Light Surface
+                          </span>
                           <img
                             src={logo.src}
-                            alt={logo.label}
-                            className="max-h-24 sm:max-h-28 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                            alt={`${portfolioProject.appName} Logo On Light Surface`}
+                            width="160"
+                            height="96"
+                            className="max-h-24 w-auto object-contain"
                             loading="lazy"
                             decoding="async"
                           />
-                          <div className="absolute bottom-4 right-4 font-mono text-[11px] text-zinc-400 font-medium">
-                            Vector / Lossless
-                          </div>
                         </div>
 
-                        {/* Dark Canvas Frame */}
-                        <div className="group relative rounded-3xl p-8 sm:p-12 bg-zinc-950 border border-zinc-800 shadow-md flex flex-col items-center justify-center min-h-[220px] overflow-hidden transition-all duration-300 hover:shadow-xl">
-                          <div className="absolute top-4 left-4 font-mono text-[11px] text-zinc-500 font-medium">
-                            {logo.label || 'Brandmark'} — Dark Surface
-                          </div>
+                        <div className="relative rounded-2xl p-8 sm:p-12 bg-[#0A0A0B] border border-zinc-800 flex flex-col items-center justify-center min-h-[210px] overflow-hidden">
+                          <span className="absolute top-4 left-4 text-xs font-medium text-zinc-500">
+                            Dark Surface
+                          </span>
                           <img
                             src={logo.src}
-                            alt={logo.label}
-                            className="max-h-24 sm:max-h-28 w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+                            alt={`${portfolioProject.appName} Logo On Dark Surface`}
+                            width="160"
+                            height="96"
+                            className="max-h-24 w-auto object-contain"
                             loading="lazy"
                             decoding="async"
                           />
-                          <div className="absolute bottom-4 right-4 font-mono text-[11px] text-zinc-500 font-medium">
-                            High Contrast
-                          </div>
                         </div>
                       </React.Fragment>
                     ))}
@@ -865,87 +1180,86 @@ export default function ProjectDetailPage() {
           </div>
         )}
 
-        {/* --- 5. DESIGN RESULT (Kept: Expansive Showcase without squishing) --- */}
+        {/* 4. Design Result + Click-to-Zoom Lightbox */}
         {showResult && (
           <Reveal>
-            <article id="design-result" className="scroll-mt-24">
-              <div className="flex flex-col gap-2 mb-6">
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950">
-                  Design Result
-                </h2>
-                <p className="text-base text-zinc-600 max-w-2xl">
-                  Final production screens and key user flows engineered with pixel-level precision.
-                </p>
+            <article id="design-result" className="scroll-mt-32 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-zinc-200/80">
+                <div className="space-y-1">
+                  <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                    Design Result
+                  </h2>
+                  <p className="text-sm sm:text-base text-zinc-600">
+                    Selected interface screens and key user flows.
+                  </p>
+                </div>
+                <span className="text-xs text-zinc-500">
+                  Click Any Screen To Expand
+                </span>
               </div>
 
-              <div className="flex flex-col gap-6 sm:gap-8">
-                {/* Primary Hero Feature (Full Width) */}
+              <div className="flex flex-col gap-5 sm:gap-6">
                 {detail.bentoImages[0] && (
-                  <div className="group relative rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-md transition-all duration-500 hover:shadow-xl">
-                    <div className="overflow-hidden aspect-[16/10] sm:aspect-[16/9] w-full bg-zinc-50 flex items-center justify-center">
+                  <button
+                    type="button"
+                    onClick={() => openLightbox(resultLightboxImages, 0)}
+                    aria-label="Expand Primary Design Screen"
+                    className="group relative block w-full rounded-2xl overflow-hidden bg-[#F4F4F5] border border-zinc-200/80 hover:border-zinc-300 transition-colors duration-200 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
+                  >
+                    <div className="overflow-hidden aspect-[16/10] sm:aspect-[16/9] w-full flex items-center justify-center bg-white">
                       <img
                         src={detail.bentoImages[0]}
-                        alt="Design Result Primary Hero"
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-102"
+                        alt={`${portfolioProject.appName} Primary Screen`}
+                        width="1280"
+                        height="720"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
                         loading="lazy"
                         decoding="async"
                       />
                     </div>
-                  </div>
+                    <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 border border-zinc-200/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                      <FiMaximize2
+                        className="w-3.5 h-3.5 text-zinc-800"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </button>
                 )}
 
-                {/* Secondary Dual Showcase (2-Column) */}
-                {(detail.bentoImages[1] || detail.bentoImages[2]) && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                    {detail.bentoImages[1] && (
-                      <div className="group relative rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-sm transition-all duration-500 hover:shadow-lg">
-                        <div className="overflow-hidden aspect-[4/3] w-full bg-zinc-50 flex items-center justify-center">
-                          <img
-                            src={detail.bentoImages[1]}
-                            alt="Design Result Flow 2"
-                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                    {detail.bentoImages[2] && (
-                      <div className="group relative rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-sm transition-all duration-500 hover:shadow-lg">
-                        <div className="overflow-hidden aspect-[4/3] w-full bg-zinc-50 flex items-center justify-center">
-                          <img
-                            src={detail.bentoImages[2]}
-                            alt="Design Result Flow 3"
-                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Additional Images (if any) */}
-                {detail.bentoImages.length > 3 && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                    {detail.bentoImages.slice(3).map((img, extraIdx) => (
-                      <div
-                        key={extraIdx}
-                        className="group relative rounded-3xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-sm transition-all duration-500 hover:shadow-lg"
-                      >
-                        <div className="overflow-hidden aspect-[4/3] w-full bg-zinc-50 flex items-center justify-center">
-                          <img
-                            src={img}
-                            alt={`Design Result ${extraIdx + 4}`}
-                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      </div>
-                    ))}
+                {detail.bentoImages.length > 1 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                    {detail.bentoImages.slice(1).map((img, idx) => {
+                      const actualIndex = idx + 1;
+                      return (
+                        <button
+                          key={actualIndex}
+                          type="button"
+                          onClick={() =>
+                            openLightbox(resultLightboxImages, actualIndex)
+                          }
+                          aria-label={`Expand Design Screen ${actualIndex + 1}`}
+                          className="group relative block w-full rounded-2xl overflow-hidden bg-[#F4F4F5] border border-zinc-200/80 hover:border-zinc-300 transition-colors duration-200 cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
+                        >
+                          <div className="overflow-hidden aspect-[16/10] w-full flex items-center justify-center bg-white p-2 sm:p-3">
+                            <img
+                              src={img}
+                              alt={`${portfolioProject.appName} Screen ${actualIndex + 1}`}
+                              width="800"
+                              height="500"
+                              className="w-full h-full object-contain rounded-lg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                          <span className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/95 border border-zinc-200/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <FiMaximize2
+                              className="w-3.5 h-3.5 text-zinc-800"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -953,88 +1267,85 @@ export default function ProjectDetailPage() {
           </Reveal>
         )}
 
-        {/* --- Prototype (Original) --- */}
+        {/* 5. Prototype */}
         {showPrototype && (
           <Reveal>
-            <article id="prototype" className="scroll-mt-24">
-              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-950 mb-6">
-                Prototype
-              </h2>
-              {/* <p className="text-base text-zinc-600 max-w-2xl mb-6">
-                Explore the interactive prototype of the latest design.
-              </p> */}
-              <div className="bg-gray-100 rounded-2xl overflow-hidden">
+            <article id="prototype" className="scroll-mt-32 space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-zinc-200/80">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950">
+                  Prototype
+                </h2>
+                <a
+                  href={detail.figmaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-[#0066FF] transition-colors"
+                >
+                  <span>Open In Figma</span>
+                  <FiArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+
+              <div className="bg-[#F4F4F5] rounded-2xl border border-zinc-200/80 overflow-hidden">
                 <iframe
                   style={{ border: 'none' }}
                   width="100%"
-                  height="600"
+                  height="560"
                   src={detail.figmaLink}
                   allowFullScreen
                   loading="lazy"
-                  title="Figma Prototype"
+                  title={`${portfolioProject.appName} Figma Prototype`}
                 />
               </div>
             </article>
           </Reveal>
         )}
 
-        {/* --- Footer Navigation (Next Project Card - Slimmer, No Circle behind Logo) --- */}
+        {/* 6. Editorial Up Next Navigation */}
         {allProjects.length > 0 && (
           <Reveal>
-            <section className="pt-4 sm:pt-6">
+            <section className="pt-8 border-t border-zinc-200/80">
               {(() => {
-                const currentIndex = allProjects.findIndex(
-                  (p) => p.id === id
-                );
+                const currentIndex = allProjects.findIndex((p) => p.id === id);
                 if (currentIndex === -1) return null;
                 const nextIndex = (currentIndex + 1) % allProjects.length;
                 const nextProject = allProjects[nextIndex];
                 if (!nextProject) return null;
 
-                const rawColor = nextProject.primaryColor || '#18181B';
-                const bgHex = rawColor.startsWith('#') ? rawColor : `#${rawColor}`;
-
                 return (
                   <Link
                     to={`/portfolio/${nextProject.id}`}
-                    className="group relative block w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5"
-                    style={{ backgroundColor: bgHex }}
+                    className="group flex items-center justify-between gap-6 w-full rounded-2xl p-6 sm:p-8 bg-white border border-zinc-200/80 hover:border-zinc-300 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
                   >
-                    {/* Subtle gradient vignette */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/10 pointer-events-none" />
-
-                    {/* Card Content Layout (Slim & Compact) */}
-                    <div className="relative z-10 flex flex-row items-center justify-between px-6 py-5 sm:px-8 sm:py-6 md:px-10 md:py-6 gap-6">
-                      {/* Left Side: Up next + Title + Action */}
-                      <div className="flex flex-col items-start gap-1 sm:gap-1.5">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs sm:text-sm font-medium text-white/80">
-                            Up Next
-                          </span>
-                          <span className="w-5 h-[1.5px] bg-white/40 rounded-full" />
-                        </div>
-
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight leading-tight">
-                          {nextProject.appName}
-                        </h2>
-
-                        <div className="pt-1 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-white/90 group-hover:text-white transition-colors">
-                          <span>Explore Case Study</span>
-                          <HiExternalLink className="text-base transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
-                        </div>
-                      </div>
-
-                      {/* Right Side: Clean Brand Logo directly on card (No circle) */}
-                      {nextProject.logo && (
-                        <div className="shrink-0 flex items-center justify-center">
-                          <img
-                            src={nextProject.logo}
-                            alt={`${nextProject.appName} logo`}
-                            className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
-                          />
-                        </div>
-                      )}
+                    <div className="space-y-1.5 min-w-0">
+                      <span className="text-xs font-medium text-zinc-500">
+                        Up Next
+                      </span>
+                      <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 group-hover:text-[#0066FF] transition-colors truncate">
+                        {nextProject.appName}
+                      </h2>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 group-hover:text-zinc-950 transition-colors pt-1">
+                        <span>Explore Case Study</span>
+                        <FiArrowUpRight
+                          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </span>
                     </div>
+
+                    {nextProject.logo && (
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-[#FAFAFA] border border-zinc-200/70 flex items-center justify-center p-3 shrink-0">
+                        <img
+                          src={nextProject.logo}
+                          alt={`${nextProject.appName} Logo`}
+                          width="80"
+                          height="80"
+                          className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
                   </Link>
                 );
               })()}
@@ -1043,8 +1354,16 @@ export default function ProjectDetailPage() {
         )}
       </section>
 
-      {/* 1. Progressive Scroll to Top (Kept) */}
       <ScrollToTopProgress />
+
+      <ImageLightbox
+        images={lightboxState.images}
+        activeIndex={lightboxState.activeIndex}
+        onClose={() => setLightboxState({ images: [], activeIndex: null })}
+        onNavigate={(nextIndex) =>
+          setLightboxState((prev) => ({ ...prev, activeIndex: nextIndex }))
+        }
+      />
     </div>
   );
 }
