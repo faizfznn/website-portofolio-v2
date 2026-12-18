@@ -10,11 +10,9 @@ import Seo from '../components/Seo.jsx';
 import works from '../data/workProjects.js';
 import { supabase } from '../lib/supabaseClient';
 import pinImg from '../assets/pin.webp';
-import handshake from '../assets/handshake.webp';
 import clipImg from '../assets/clip.webp';
 import powerImg from '../assets/power.webp';
 import signImg from '../assets/sign.webp';
-import bintang from '../assets/bintang.png';
 import fotoFaiz from '../assets/formal.webp';
 import foto1 from '../assets/foto1.webp';
 import foto2 from '../assets/foto2.webp';
@@ -24,7 +22,7 @@ import { Skiper40 } from '@/components/skiper40';
 import '../index.css';
 
 import { SiJavascript, SiFigma, SiKotlin, SiReact } from 'react-icons/si';
-import { FiCopy, FiCheck } from 'react-icons/fi';
+import { FiCopy, FiCheck, FiMapPin } from 'react-icons/fi';
 import Reveal from '../components/Reveal';
 import TechStack from '../components/TechStack';
 import techStack from '../data/techStack';
@@ -258,7 +256,7 @@ function HomePage() {
               </motion.div>
 
               {/* Deskripsi */}
-              <div className="relative inline-flex justify-center p-6 items-center gap-6 rounded-3xl bg-[#FAFAFA] mb-6">
+              <div className="relative inline-flex justify-center p-6 items-center gap-6 rounded-2xl bg-white border border-zinc-200/80 mb-6">
                 <img
                   src={pinImg}
                   alt=""
@@ -302,12 +300,11 @@ function HomePage() {
         "
               >
                 {/* Lokasi & Waktu */}
-                <div className="flex flex-col justify-center p-4 rounded-3xl bg-[#FAFAFA] w-full sm:w-auto ">
-                  {' '}
+                <div className="flex flex-col justify-center p-4 rounded-2xl bg-white border border-zinc-200/80 w-full sm:w-auto">
                   <div className="flex flex-col items-start space-y-1">
-                    <div className="flex items-center space-x-2">
-                      <span className="text-xl">📍</span>
-                      <span className="text-black font-medium">
+                    <div className="flex items-center gap-2">
+                      <FiMapPin className="w-4 h-4 text-zinc-600 shrink-0" aria-hidden="true" />
+                      <span className="text-zinc-950 font-medium text-sm">
                         Malang, Indonesia
                       </span>
                     </div>
@@ -325,7 +322,7 @@ function HomePage() {
                   {[
                     {
                       name: 'JavaScript',
-                      icon: <SiJavascript className="text-yellow-400" />,
+                      icon: <SiJavascript className="text-yellow-500" />,
                     },
                     {
                       name: 'Figma',
@@ -337,12 +334,12 @@ function HomePage() {
                     },
                     {
                       name: 'React',
-                      icon: <SiReact className="text-cyan-400" />,
+                      icon: <SiReact className="text-cyan-500" />,
                     },
                   ].map((skill) => (
                     <span
                       key={skill.name}
-                      className="flex items-center gap-2 px-3 py-2 text-sm rounded-2xl border border-gray-200/80 bg-white text-black shadow-sm"
+                      className="flex items-center gap-2 px-3 py-2 text-sm rounded-xl border border-zinc-200/80 bg-white text-zinc-900"
                     >
                       {skill.icon}
                       {skill.name}
@@ -354,98 +351,44 @@ function HomePage() {
 
             {/* === Right Side: Collaboration Card === */}
             <div className="w-full xl:w-1/2 mt-8 xl:mt-0" ref={contactRef}>
-              <div className="relative w-full max-w-[760px] xl:max-w-none mx-auto h-[380px] md:h-[412px] rounded-4xl p-6 sm:p-8 md:p-10 bg-linear-to-br from-black via-gray-900 to-black text-white flex flex-col items-center text-center overflow-hidden border border-white/10 shadow-2xl isolate transform-gpu">
-                <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
-                  <div
-                    className="absolute w-[300px] h-[300px] md:w-[460px] md:h-[460px] opacity-80 blur-3xl rounded-full transform-gpu pointer-events-none"
-                    style={{
-                      background:
-                        'radial-gradient(circle, #6E04C0 15%, rgba(110, 4, 192, 0) 70%)',
-                    }}
-                  />
-                  <img
-                    src={bintang}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    className="object-contain absolute w-60 h-60 md:w-[280px] md:h-[280px] animate-[spin_10s_linear_infinite] pointer-events-none opacity-80 transform-gpu"
-                    style={{ willChange: 'transform' }}
-                  />
+              <div className="relative w-full max-w-[760px] xl:max-w-none mx-auto rounded-3xl p-7 sm:p-10 bg-[#0A0A0B] text-white flex flex-col justify-between min-h-[360px] md:min-h-[400px] border border-zinc-800">
+                <div className="space-y-3 text-left">
+                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white">
+                    Let&apos;s Collaborate
+                  </h3>
+                  <p className="text-sm md:text-base text-zinc-400 max-w-md leading-relaxed">
+                    Have a product, interface, or frontend build in mind? Send an email and I will respond within 1 business day.
+                  </p>
                 </div>
 
-                <h3 className="relative text-center text-3xl md:text-4xl font-bold flex items-center gap-3 mb-3 z-10">
-                  Let&apos;s collaborate
-                  <img
-                    src={handshake}
-                    alt="Handshake"
-                    className="w-8 md:w-10 inline-block animate-bounce-slow"
-                    width="40"
-                    height="40"
-                  />
-                </h3>
-
-                <p className="relative text-center text-sm md:text-base text-gray-200 mb-6 md:mb-8 z-10">
-                  Write me an email and I will respond within 1 business day
-                </p>
-
-                <div className="relative w-full max-w-md mb-3 mt-2 md:mt-4 z-10">
-                  <div
-                    className="
-              flex rounded-3xl px-2 py-2 border border-white/30 bg-white/10 backdrop-blur-xl 
-              flex-col sm:flex-row items-stretch sm:items-center sm:justify-between gap-3 sm:gap-2
-              shadow-[inset_0_1px_0_0_rgba(255,255,255,0.1)]
-            "
-                  >
-                    <span
-                      className="
-                px-4 py-3 text-white text-sm md:text-base 
-                text-center sm:text-left
-              "
-                    >
+                <div className="w-full my-8">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 rounded-2xl p-2 border border-zinc-800 bg-zinc-900/70">
+                    <span className="px-3.5 py-2.5 text-zinc-100 text-sm md:text-base font-mono truncate text-center sm:text-left">
                       faiz150605@gmail.com
                     </span>
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="
-                relative group flex justify-center items-center gap-2 rounded-3xl overflow-hidden 
-                border border-white/40 text-white font-medium 
-                bg-linear-to-b from-white/20 to-white/5 
-                shadow-[inset_0_1px_0_0_rgba(255,255,255,0.3)] 
-                transition-all duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] 
-                hover:bg-linear-to-b hover:from-white/30 hover:to-white/10
-                hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),0_8px_16px_-4px_rgba(255,255,255,0.2)]
-                active:scale-95
-                backdrop-blur-sm
-                w-full sm:w-fit 
-                h-[42px] md:h-12 px-6 md:px-8 
-                text-[14px] md:text-[16px]
-              "
+                      className="inline-flex justify-center items-center gap-2 rounded-xl bg-white text-zinc-950 font-medium hover:bg-zinc-200 active:scale-[0.98] transition-all h-11 px-5 text-sm cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       {copiedEmail ? (
                         <>
-                          <FiCheck className="text-base text-white/90 animate-in fade-in zoom-in-75 duration-200" />
-                          <span className="relative z-10 text-white/90 font-semibold">
-                            Copied
-                          </span>
+                          <FiCheck className="w-4 h-4 text-emerald-600" aria-hidden="true" />
+                          <span>Copied</span>
                         </>
                       ) : (
                         <>
-                          <FiCopy className="text-base text-white/90 group-hover:scale-110 transition-transform duration-200" />
-                          <span className="relative z-10">Copy</span>
+                          <FiCopy className="w-4 h-4" aria-hidden="true" />
+                          <span>Copy Email</span>
                         </>
                       )}
                     </button>
                   </div>
                 </div>
 
-                <div className="relative flex flex-col items-center mt-8 md:mt-10 z-10">
-                  <p className="font3 text-xs md:text-sm text-gray-300 mb-1">
-                    or contact me
-                  </p>
-                  <p className="font3 text-xs md:text-sm text-gray-300 mb-1">
-                    in social media
+                <div className="relative flex items-center justify-between pt-4 border-t border-zinc-800/80">
+                  <p className="font3 text-xs md:text-sm text-zinc-400">
+                    or reach out on social media
                   </p>
                   <img
                     src={signImg}
@@ -453,9 +396,9 @@ function HomePage() {
                     aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    className="object-contain absolute -bottom-8 right-5 md:-bottom-14 md:right-5 w-8 h-8 md:w-10 md:h-10"
-                    width="40"
-                    height="40"
+                    className="object-contain w-8 h-8 md:w-9 md:h-9 opacity-80"
+                    width="36"
+                    height="36"
                   />
                 </div>
               </div>

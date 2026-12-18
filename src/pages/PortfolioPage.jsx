@@ -105,15 +105,15 @@ const PortfolioItem = ({ project, index, isDetailAvailable }) => {
       <Wrapper {...wrapperProps}>
         {/* Container Image */}
         <div
-          className="relative overflow-hidden rounded-3xl bg-zinc-100 border border-zinc-200/80 shadow-xs transition-all duration-300 group-hover:shadow-xl group-hover:border-zinc-300"
+          className="relative overflow-hidden rounded-2xl bg-[#F4F4F5] border border-zinc-200/80 transition-colors duration-300 group-hover:border-zinc-300"
         >
           {/* Image */}
-          <div className="overflow-hidden aspect-[4/3] md:aspect-[16/10] bg-zinc-50 flex items-center justify-center">
+          <div className="overflow-hidden aspect-[4/3] md:aspect-[16/10] bg-[#F4F4F5] flex items-center justify-center">
             <img
               src={project.image}
               alt={project.appName}
-              className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
-                !isDetailAvailable ? 'grayscale-[0.4] opacity-80' : ''
+              className={`w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] ${
+                !isDetailAvailable ? 'grayscale-[0.35] opacity-80' : ''
               }`}
               loading="lazy"
               decoding="async"
@@ -122,15 +122,15 @@ const PortfolioItem = ({ project, index, isDetailAvailable }) => {
 
           {/* Overlay button */}
           {isDetailAvailable ? (
-            <div className="absolute top-4 right-4 z-[2] opacity-0 group-hover:opacity-100 transition-all duration-300">
-              <div className="w-10 h-10 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200/80 flex items-center justify-center shadow-md">
-                <FiArrowUpRight className="text-lg text-zinc-950" aria-hidden="true" />
+            <div className="absolute top-3.5 right-3.5 z-[2] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <div className="w-8 h-8 rounded-full bg-white/95 border border-zinc-200/80 flex items-center justify-center shadow-xs">
+                <FiArrowUpRight className="w-4 h-4 text-zinc-950" aria-hidden="true" />
               </div>
             </div>
           ) : (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/20 backdrop-blur-[2px]">
-              <div className="bg-white/95 backdrop-blur-md border border-zinc-200/80 px-4 py-1.5 rounded-full shadow-md">
-                <span className="text-xs font-semibold text-zinc-800 tracking-wider uppercase">
+            <div className="absolute top-3.5 right-3.5 z-10">
+              <div className="bg-white/95 border border-zinc-200/80 px-3 py-1 rounded-md shadow-xs">
+                <span className="text-xs font-medium text-zinc-700">
                   Case Study Coming Soon
                 </span>
               </div>
@@ -139,12 +139,12 @@ const PortfolioItem = ({ project, index, isDetailAvailable }) => {
         </div>
 
         {/* Content Description */}
-        <div className="mt-5 flex items-start justify-between gap-4">
-          <div>
+        <div className="mt-4 flex items-start justify-between gap-4">
+          <div className="min-w-0">
             <h3
-              className={`text-xl sm:text-2xl font-semibold tracking-tight mb-2 leading-tight transition-colors duration-200 ${
+              className={`text-lg sm:text-xl font-semibold tracking-tight mb-1.5 leading-tight transition-colors duration-200 ${
                 isDetailAvailable
-                  ? 'text-zinc-950 group-hover:text-black'
+                  ? 'text-zinc-950 group-hover:text-[#0066FF]'
                   : 'text-zinc-500'
               }`}
             >
@@ -154,14 +154,14 @@ const PortfolioItem = ({ project, index, isDetailAvailable }) => {
               {project.tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs text-zinc-600 bg-zinc-50 border border-zinc-200/80 rounded-full px-2.5 py-0.5"
+                  className="text-xs text-zinc-600 bg-zinc-100/80 border border-zinc-200/70 rounded-md px-2 py-0.5"
                 >
                   {tag}
                 </span>
               ))}
             </div>
           </div>
-          <span className="font-mono text-xs sm:text-sm text-zinc-400 font-medium tabular-nums group-hover:text-zinc-950 transition-colors">
+          <span className="font-mono text-xs sm:text-sm text-zinc-500 font-medium tabular-nums shrink-0 group-hover:text-zinc-950 transition-colors">
             {project.year}
           </span>
         </div>

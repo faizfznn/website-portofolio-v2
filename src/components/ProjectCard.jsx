@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function ProjectCard({ project, isFullWidth }) {
   const location = useLocation();
@@ -9,64 +10,22 @@ export default function ProjectCard({ project, isFullWidth }) {
       to={`/portfolio/${project.id}`}
       state={{ from: fromPage }}
       data-cursor-project="true"
-      className="block rounded-3xl overflow-hidden shadow-md dark:shadow-lg group-hover:shadow-xl group cursor-pointer transform transition-transform duration-300 hover:-translate-y-2"
-      style={{ fontFamily: '"Bricolage Grotesque", sans-serif' }}
+      className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF] rounded-2xl"
     >
-      <div className="rounded-3xl bg-[#FAFAFA] transition-shadow duration-300 flex flex-col">
-        <div className="pb-6 p-6">
-          {/* Judul & Tahun/Role dari versi sekarang */}
-          <div className="flex items-start justify-between gap-4 mb-2">
-            <div>
-              <h3 className="text-xl sm:text-2xl font-semibold text-zinc-950 tracking-tight transition-colors group-hover:text-black">
-                {project.appName}
-              </h3>
-            </div>
-
-            <div className="flex flex-col items-end shrink-0">
-              <span className="font-mono text-xs sm:text-sm text-zinc-500 font-medium tabular-nums">
-                {project.year || '2025'}
-              </span>
-              <span className="text-xs text-zinc-400 mt-0.5 hidden sm:block">
-                {project.role || 'Product Design'}
-              </span>
-            </div>
-          </div>
-
-          <p className="mt-1 md:mt-2 text-sm md:text-base text-gray-600 leading-relaxed">
-            {project.description}
-          </p>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.tags?.map((tag) => {
-              const isLive =
-                tag.toLowerCase() === 'live' || tag.toLowerCase() === 'figma';
-              const tagClasses = isLive
-                ? 'bg-[#2A9F47] text-white'
-                : 'bg-[#f2efef] text-gray-600';
-              return (
-                <span
-                  key={tag}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold ${tagClasses}`}
-                >
-                  {tag}
-                </span>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Image container dengan rasio asli seperti sebelumnya */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#F4F4F5] border border-zinc-200/80 transition-colors duration-300 group-hover:border-zinc-300">
         <div
-          className={`mt-6 overflow-hidden mx-auto transition-all duration-500 ${
-            isFullWidth ? 'w-full md:w-[840px] h-96' : 'w-full h-96'
+          className={`overflow-hidden flex items-center justify-center ${
+            isFullWidth
+              ? 'aspect-[16/9] md:aspect-[21/10]'
+              : 'aspect-[16/10]'
           }`}
         >
           <img
             src={project.image}
             alt={project.appName}
-            className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
+            className={`w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] ${
               isFullWidth
-                ? 'object-contain object-center'
+                ? 'object-contain object-center p-4 sm:p-6'
                 : 'object-cover object-center'
             }`}
             loading="lazy"
@@ -75,6 +34,50 @@ export default function ProjectCard({ project, isFullWidth }) {
             decoding="async"
           />
         </div>
+
+        <div className="absolute top-3.5 right-3.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <span className="w-8 h-8 rounded-full bg-white/95 border border-zinc-200/80 flex items-center justify-center shadow-xs">
+            <FiArrowUpRight className="w-4 h-4 text-zinc-950" aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-zinc-950 transition-colors duration-200 group-hover:text-[#0066FF]">
+            {project.appName}
+          </h3>
+          <div className="flex items-center gap-2 shrink-0 text-xs text-zinc-500">
+            <span className="hidden sm:inline">
+              {project.role || 'Product Design'}
+            </span>
+            <span className="hidden sm:inline text-zinc-300" aria-hidden="true">
+              /
+            </span>
+            <span className="font-mono tabular-nums">
+              {project.year || '2025'}
+            </span>
+          </div>
+        </div>
+
+        {project.description && (
+          <p className="text-sm text-zinc-600 leading-relaxed line-clamp-2">
+            {project.description}
+          </p>
+        )}
+
+        {project.tags?.length > 0 && (
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="text-xs text-zinc-600 bg-zinc-100/80 border border-zinc-200/70 rounded-md px-2 py-0.5"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </Link>
   );
