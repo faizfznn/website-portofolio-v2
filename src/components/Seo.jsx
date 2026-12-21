@@ -39,7 +39,9 @@ export function useSeo({
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
-    const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+    const rawPath = path.startsWith('/') ? path : `/${path}`;
+    const normalizedPath =
+      rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
     const canonicalUrl = `${SITE_URL}${normalizedPath}`;
     const resolvedImage = image?.startsWith('http')
       ? image
