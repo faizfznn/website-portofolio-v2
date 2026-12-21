@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/:path*",
@@ -25,6 +27,84 @@
   ],
   "headers": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/about",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/about>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/portfolio",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/portfolio>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/portfolio/cerebellum",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/portfolio/cerebellum>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/portfolio/mentra",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/portfolio/mentra>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/portfolio/velora",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/portfolio/velora>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/portfolio/mitsaq",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://faizfauzan.space/portfolio/mitsaq>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         {
@@ -48,6 +128,30 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio.html"
+    },
+    {
+      "source": "/portfolio/cerebellum",
+      "destination": "/portfolio/cerebellum.html"
+    },
+    {
+      "source": "/portfolio/mentra",
+      "destination": "/portfolio/mentra.html"
+    },
+    {
+      "source": "/portfolio/velora",
+      "destination": "/portfolio/velora.html"
+    },
+    {
+      "source": "/portfolio/mitsaq",
+      "destination": "/portfolio/mitsaq.html"
+    },
     {
       "source": "/((?!api/|.*\\.).*)",
       "destination": "/index.html"
